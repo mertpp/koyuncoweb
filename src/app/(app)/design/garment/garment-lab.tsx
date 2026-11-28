@@ -273,6 +273,8 @@ function Hero() {
             </div>
             <Missing name="range meter" />
           </div>
+
+          <Capsules />
         </div>
       </div>
     </Container>
@@ -292,7 +294,7 @@ function BandTitle({ eyebrow, title, description }: { eyebrow: string; title: st
 /** Outfits it appears in, with the companion card design and smaller cards. */
 function Outfits() {
   return (
-    <Section>
+    <Section tone="muted">
       <div className="flex flex-col gap-space-lg">
         <div className="flex flex-col justify-between gap-space-sm md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -333,42 +335,39 @@ function Outfits() {
   );
 }
 
-
+/** Collections it belongs to, compact, for the right column of the top. */
 function Capsules() {
   return (
-    <Section tone="muted">
-      <div className="flex flex-col gap-space-lg">
-        <BandTitle
-          eyebrow="Capsule taxonomy"
-          title="Belongs to 3 Curated Collections"
-          description="Curatorial groupings where this piece dictates the seasonal thematic direction."
-        />
-        <div className="grid gap-space-lg lg:grid-cols-3">
-          {capsules.map((item) => (
-            <article
-              key={item.title}
-              className={`flex min-h-72 flex-col justify-between rounded-lg p-space-lg shadow-elevated ${capsuleTones[item.tone]}`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-tech-sm opacity-70">{item.number}</span>
-                <span className="rounded-sm bg-background/20 px-space-xs text-tech-sm">{item.count}</span>
-              </div>
-              <div className="my-space-md flex flex-col gap-space-xs">
-                <h3 className="text-headline-md text-inherit">{item.title}</h3>
-                <p className="text-body-md opacity-80">{item.description}</p>
-              </div>
-              <div className="flex items-center justify-between pt-space-sm">
-                <span className="text-tech-sm opacity-70">{item.role}</span>
-                <a href="#" className="text-label-md underline underline-offset-3">
-                  Explore capsule →
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-        <Missing name="green and dark collection cards (Card tone primary / dark)" />
+    <div className="flex flex-col gap-space-md">
+      <div className="flex flex-col">
+        <Eyebrow>Capsule taxonomy</Eyebrow>
+        <h2 className="text-headline-md">Belongs to 3 Curated Collections</h2>
       </div>
-    </Section>
+      <div className="grid gap-space-md sm:grid-cols-3">
+        {capsules.map((item) => (
+          <article
+            key={item.title}
+            className={`flex min-h-56 flex-col justify-between gap-space-md rounded-lg p-space-md shadow-elevated ${capsuleTones[item.tone]}`}
+          >
+            <div className="flex items-center justify-between gap-space-sm">
+              <span className="text-tech-sm opacity-70">{item.number}</span>
+              <span className="rounded-sm bg-background/20 px-space-xs text-tech-sm">{item.count}</span>
+            </div>
+            <div className="flex flex-col gap-space-xs">
+              <h3 className="text-headline-sm text-inherit">{item.title}</h3>
+              <p className="text-body-sm opacity-80">{item.description}</p>
+            </div>
+            <div className="flex flex-col gap-space-xs">
+              <span className="text-tech-sm opacity-70">{item.role}</span>
+              <a href="#" className="text-label-md underline underline-offset-3">
+                Explore capsule →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <Missing name="green and dark collection cards (Card tone primary / dark)" />
+    </div>
   );
 }
 
@@ -510,7 +509,6 @@ export function GarmentLab() {
     <>
       <Hero />
       <Outfits />
-      <Capsules />
       <Memory />
       <Specs />
     </>
