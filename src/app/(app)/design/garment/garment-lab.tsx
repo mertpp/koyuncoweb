@@ -1,8 +1,12 @@
+"use client";
+
 import { ArrowRight, Bookmark, Brain, ChevronDown, Eye, FolderOpen, Link2, Shirt, Tag, Thermometer } from "lucide-react";
+import { useState } from "react";
 
 import { Button, buttonStyles } from "@/shared/components/koyun/button";
 import { Card, GarmentCard, ImageBadge } from "@/shared/components/koyun/card";
 import { Container, Eyebrow, Section } from "@/shared/components/koyun/layout";
+import { cn } from "@/shared/lib/utils";
 
 // Round 7 of the garment detail lab: the Stitch "living profile" reproduced section by
 // section, with our pieces and tokens wherever they exist. Elements we do not have yet are
@@ -16,6 +20,29 @@ const photo = (key: string) => `https://lh3.googleusercontent.com/aida-public/${
 const coat = photo(
   "AB6AXuAcSiM0rnkltQ_6AU2UYHkHSOf-cjvF47Sjny4tGkIKGMxSCRAbGmams2ldEomSWPOGjCDPA266rwfSMTrh2lz3Lhoc7O15gMPd3JIVuetFqBL_2BnU547yZokGYPeC_Uphu-eIeFdjojDXxhW6WQsnhs6QcKFSQRa4ynrCj8v0WTZmnqdFsJB8boS6uRCoNEXt0wA9PFUb-lgKJc6OgpBAXeKULVZk7KTl30Ert5k",
 );
+
+// Thumbnails under the portrait (not in this Stitch export; the first one had them).
+const portraits = [
+  { label: "Front", src: coat },
+  {
+    label: "Hanger",
+    src: photo(
+      "AB6AXuCFalPlhh4kprs4eOrFI1NtRd0GVeqextKWyeQj1wvXVJyeiPmWkQyW1XMz7p8iTjBL-imcCRyNfk0X_AMspiixnxRmge86LJycfjokuAalhTdUInlp1ipz4wF-8bodJo9q_lcMqbKjcG9RlI4Jd3yNndRIcsfRYxahCA0xRFdwx_gtGfHmrWi6FFEbdJ54J7-fTCZ54KhsGsWRsywxgW17Z9IuIRbFcQ_bMpWHSUc",
+    ),
+  },
+  {
+    label: "Weave",
+    src: photo(
+      "AB6AXuAPy_v46OHiJjR8R3dSxdbY18yHU2lsuDd-Pz7rUGo75vS4oZ3QB41dppdI_2stkwUVomo1jFbfkFzyLPjXUaHrhCjZcRXEtNCmUmCdYnD6rJ29qb1MnKOzTM-qCszQ5fbHxbKt6N7OFje0eU4Jjh0EVQnZHa_h3JuLo_I59IyZTJvOyN_TjprBZzhmRwrCvUREOgH2kOTA3spQT3zlOFByjIN6lN4E8NjiNkXLEME",
+    ),
+  },
+  {
+    label: "Button",
+    src: photo(
+      "AB6AXuB1NZpLOJ4kYN61GjpSxO0wyPPtgFMpNEBCMsv2-rsesz9GtuDkmJZ83Ql-SJ4DyQODCdA-s_dZ_k50lgteCaGhzMogn_fGEp5LGyScXYh_JH8wbPhz36xcFaay2ow5T2jeE05dswWwdBSEqP_dFkCQhdBlbj5B5QCEYea_GiTm6MaeG4tBwoj4-zC3Eynt9AVG-bhXTiE0rd4Sl7jSUQyYyq-dIQT-In_AMpReq9o",
+    ),
+  },
+];
 
 const vitals = [
   { value: "18", label: "Recorded wears", detail: "€34 / wear cadence" },
@@ -209,6 +236,9 @@ function Ribbon() {
 }
 
 function Hero() {
+  const [active, setActive] = useState(0);
+  const current = portraits[active] ?? { label: "Front", src: coat };
+
   return (
     <Container className="flex flex-col gap-space-lg pb-space-xl pt-space-lg">
       <div className="flex max-w-4xl flex-col gap-space-xs">
@@ -227,8 +257,8 @@ function Hero() {
           <div className="group relative aspect-3/4 overflow-hidden rounded-lg bg-surface-container-high shadow-elevated">
             <img
               className="size-full object-cover transition duration-700 group-hover:scale-105"
-              src={coat}
-              alt="Double-faced camel cashmere overcoat on a beechwood hanger"
+              src={current.src}
+              alt={`Double-faced camel cashmere overcoat, ${current.label.toLowerCase()}`}
             />
             <ImageBadge>Vault rotation 01 · 94% in-season resonance</ImageBadge>
             <button
@@ -246,6 +276,24 @@ function Hero() {
               </div>
               <span className="rounded-sm bg-background/20 px-space-xs text-tech-sm backdrop-blur-sm">Spec v2.4</span>
             </div>
+          </div>
+          <div className="grid grid-cols-4 gap-space-sm">
+            {portraits.map((item, index) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => setActive(index)}
+                aria-pressed={index === active}
+                aria-label={item.label}
+                className={cn(
+                  "relative aspect-3/4 overflow-hidden rounded-lg border bg-surface-container transition",
+                  index === active ? "border-primary" : "border-border opacity-70 hover:opacity-100",
+                )}
+              >
+                <img className="size-full object-cover" src={item.src} alt="" />
+                <ImageBadge corner="bottom-left">{item.label}</ImageBadge>
+              </button>
+            ))}
           </div>
           <div className="flex items-center gap-space-xs">
             <Button className="flex-1 [&_svg]:size-4">
