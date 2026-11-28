@@ -294,7 +294,7 @@ function BandTitle({ eyebrow, title, description }: { eyebrow: string; title: st
 /** Outfits it appears in, with the companion card design and smaller cards. */
 function Outfits() {
   return (
-    <Section tone="muted">
+    <Section>
       <div className="flex flex-col gap-space-lg">
         <div className="flex flex-col justify-between gap-space-sm md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -373,7 +373,7 @@ function Capsules() {
 
 function Memory() {
   return (
-    <Section>
+    <Section tone="muted">
       <div className="grid gap-space-xl lg:grid-cols-12">
         <div className="flex flex-col gap-space-md lg:col-span-7">
           <div className="flex flex-col">
@@ -508,8 +508,8 @@ export function GarmentLab() {
   return (
     <>
       <Hero />
-      <Outfits />
       <Memory />
+      <Outfits />
       <Specs />
     </>
   );
