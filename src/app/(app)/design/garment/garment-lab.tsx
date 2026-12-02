@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown, GitBranch } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { Button, buttonStyles } from "@/shared/components/koyun/button";
-import { Card, ImageBadge } from "@/shared/components/koyun/card";
+import { Card, ColorDots, ImageBadge, SpecRow } from "@/shared/components/koyun/card";
 import { Container, Eyebrow, Section, SectionHeader } from "@/shared/components/koyun/layout";
 import { cn } from "@/shared/lib/utils";
 
@@ -279,61 +279,72 @@ const aestheticDna = [
   ["Rugged Outdoor", 32],
 ] as const;
 
-/** Top of the page: the photo leads, the column beside it stays almost empty. */
-function Hero() {
-  const [active, setActive] = useState(0);
-  const current = portraits[active] ?? { label: "Front", src: jacket };
+const heroDetails = [
+  ["Details", "Classic Barbour field jacket in waxed cotton, corduroy collar, two-way zip with press-stud storm flap, bellows pockets."],
+  ["Fabric & care", "6 oz Sylkoil waxed cotton, tartan lining. Sponge clean only; re-wax once a year."],
+  ["Wear memory", "Worn 18 times, mostly on wet autumn mornings. Last worn 4 days ago."],
+] as const;
 
+/** Top of the page, product-page style (Barbour, Filson): photo grid left, full info column right. */
+function Hero() {
   return (
     <Container className="py-space-xl">
       <div className="grid items-start gap-space-xl lg:grid-cols-12">
-        <div className="flex flex-col gap-space-sm lg:col-span-7">
-          <div className="relative aspect-4/5 overflow-hidden rounded-lg bg-surface-container">
-            <img
-              className="size-full object-cover"
-              src={current.src}
-              alt={`Waxed cotton field jacket, ${current.label.toLowerCase()}`}
-            />
-          </div>
-          <div className="grid grid-cols-4 gap-space-sm">
-            {portraits.map((item, index) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => setActive(index)}
-                aria-pressed={index === active}
-                aria-label={item.label}
-                className={cn(
-                  "aspect-square overflow-hidden rounded-lg bg-surface-container transition",
-                  index === active ? "opacity-100" : "opacity-50 hover:opacity-100",
-                )}
-              >
-                <img className="size-full object-cover" src={item.src} alt="" />
-              </button>
-            ))}
-          </div>
+        <div className="grid grid-cols-2 gap-space-sm lg:col-span-7">
+          {portraits.map((item) => (
+            <div key={item.label} className="aspect-3/4 overflow-hidden rounded-lg bg-surface-container">
+              <img
+                className="size-full object-cover"
+                src={item.src}
+                alt={`Waxed cotton field jacket, ${item.label.toLowerCase()}`}
+              />
+            </div>
+          ))}
         </div>
 
-        <div className="flex flex-col gap-space-xl lg:sticky lg:top-space-xl lg:col-span-5 lg:pt-space-xl">
+        <div className="flex flex-col gap-space-lg lg:sticky lg:top-space-xl lg:col-span-5">
           <a href="#" className={buttonStyles("link", "self-start")}>
             Back to wardrobe
           </a>
 
           <header className="flex flex-col gap-space-sm">
-            <Eyebrow>Barbour</Eyebrow>
+            <Eyebrow>Barbour · Outerwear</Eyebrow>
             <h1 className="text-headline-xl">Ashby Wax Jacket</h1>
             <p className="text-headline-sm italic text-muted-foreground">
               The jacket that anchors your British Heritage combinations.
             </p>
           </header>
 
-          <p className="text-tech-sm text-muted-foreground">Outerwear · Autumn/Winter · 14 outfits · 3 collections</p>
+          <div className="flex items-center gap-space-sm">
+            <ColorDots colors={[{ name: "Olive", hex: "#4b4f2f" }]} />
+            <span className="text-body-md">Olive</span>
+          </div>
+
+          <dl className="flex flex-col gap-space-sm">
+            <SpecRow label="Size" value="M" />
+            <SpecRow label="Season" value="Autumn / Winter" />
+            <SpecRow label="Worn" value="18 times" />
+            <SpecRow label="In outfits" value="14" />
+            <SpecRow label="In collections" value="3" />
+          </dl>
 
           <div className="flex flex-col gap-space-sm">
             <Button>Log outfit today</Button>
             <a href="#style-it" className={buttonStyles("secondary")}>
               See how to style it
             </a>
+          </div>
+
+          <div className="flex flex-col">
+            {heroDetails.map(([title, text]) => (
+              <details key={title} className="group border-t border-border py-space-md">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-label-md uppercase">
+                  {title}
+                  <ChevronDown aria-hidden className="size-4 transition group-open:rotate-180" />
+                </summary>
+                <p className="pt-space-sm text-body-md text-muted-foreground">{text}</p>
+              </details>
+            ))}
           </div>
 
           <div className="flex items-center gap-space-lg">
