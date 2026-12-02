@@ -1,9 +1,9 @@
-﻿"use client";
+"use client";
 
 import { ArrowRight, ChevronDown, GitBranch } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
-import { buttonStyles } from "@/shared/components/koyun/button";
+import { Button, buttonStyles } from "@/shared/components/koyun/button";
 import { Card, ImageBadge, SpecGrid } from "@/shared/components/koyun/card";
 import { Container, Eyebrow, Section, SectionHeader } from "@/shared/components/koyun/layout";
 import { cn } from "@/shared/lib/utils";
@@ -52,9 +52,9 @@ const collections = [
   ["British Country", "88% alignment", "Weather-ready heritage pieces, sturdy textures and practical elegance.", "light"],
 ] as const;
 const outfits = [
-  ["Client Architecture", "Formal meeting Â· Worn 8 times", photo("AB6AXuDCRr47ZUEDY2Q4AOPBP9OLIEF_Nh8OVmWyO9irRRloZsBcXw1Ym2WDeu7D-5HUTTg9VFHo_LBeqRaZU4Gapzl_9xagQ68vetG_ZZt4h95AhCm34Jwd3MqNVNkf1nPowSCWXO1v4NqA_o8Ul14I3oiDs9zIFC0JRoUk2xDn8GseqGpLACl1imiaVJest_ovu8LaWB_-ZJXE5yYc2i3_kmQgXlw4QmCD7IQKw7pFbrY")],
-  ["Rainy Studio Commute", "Wet cold Â· Worn 6 times", photo("AB6AXuB9Ld-dil2GW8mFCdQsJydx6McEXnJjJ_3K90AUpQgzOj90Sz4ba2AiD7ZDWj56I15kKl0a_2TqpcRXKfEYuEOpB-rtawZnNd4-upoe6H2oGzybif4cs-WL7TazXq5AlxBkj8i8eDAoR0-JT7hhhL2dGBs9omy8QnQUTQDzvRIEzNLEh_hNsBXTO0L5AbW61bjAHj0pUxkU4qNlcCHVWJrr4Ez2vU0VQKOaxfuQs3M")],
-  ["Sunday Gallery Walk", "Weekend cultural Â· Worn 4 times", photo("AB6AXuDqi7UMwTNvoJpNFz_7pwyhA9uyflDq4bKdFwUfgPTr1jJTyITQG3wGWX57ZnIDhZndgk49XJbmlhfdriYOEoLDgXLvPA3Oe2Kmnk4duSrNqVqGRqniIgJoqJYipyobtJ-aunWn6uFBQg6IxmwE4qfXs7by1xWO5el9je1ZE4n64iLM3KzQ4L8UUzBXqM3BTLyzFNnRH6-aXYmVhByiKMklQLMFbn-LxagP-8mDDw4")],
+  ["Client Architecture", "Formal meeting · Worn 8 times", photo("AB6AXuDCRr47ZUEDY2Q4AOPBP9OLIEF_Nh8OVmWyO9irRRloZsBcXw1Ym2WDeu7D-5HUTTg9VFHo_LBeqRaZU4Gapzl_9xagQ68vetG_ZZt4h95AhCm34Jwd3MqNVNkf1nPowSCWXO1v4NqA_o8Ul14I3oiDs9zIFC0JRoUk2xDn8GseqGpLACl1imiaVJest_ovu8LaWB_-ZJXE5yYc2i3_kmQgXlw4QmCD7IQKw7pFbrY")],
+  ["Rainy Studio Commute", "Wet cold · Worn 6 times", photo("AB6AXuB9Ld-dil2GW8mFCdQsJydx6McEXnJjJ_3K90AUpQgzOj90Sz4ba2AiD7ZDWj56I15kKl0a_2TqpcRXKfEYuEOpB-rtawZnNd4-upoe6H2oGzybif4cs-WL7TazXq5AlxBkj8i8eDAoR0-JT7hhhL2dGBs9omy8QnQUTQDzvRIEzNLEh_hNsBXTO0L5AbW61bjAHj0pUxkU4qNlcCHVWJrr4Ez2vU0VQKOaxfuQs3M")],
+  ["Sunday Gallery Walk", "Weekend cultural · Worn 4 times", photo("AB6AXuDqi7UMwTNvoJpNFz_7pwyhA9uyflDq4bKdFwUfgPTr1jJTyITQG3wGWX57ZnIDhZndgk49XJbmlhfdriYOEoLDgXLvPA3Oe2Kmnk4duSrNqVqGRqniIgJoqJYipyobtJ-aunWn6uFBQg6IxmwE4qfXs7by1xWO5el9je1ZE4n64iLM3KzQ4L8UUzBXqM3BTLyzFNnRH6-aXYmVhByiKMklQLMFbn-LxagP-8mDDw4")],
 ] as const;
 const sameRole = [["Barbour Ashby", "92% match"], ["Belstaff Trialmaster", "89% match"], ["Private White Wax Jacket", "87% match"]] as const;
 const valueAlternatives = [["Massimo Dutti", "82% match"], ["Mango Selection", "79% match"], ["Zara Limited", "75% match"]] as const;
@@ -259,65 +259,52 @@ function RecommendationList({ title, items }: { title: string; items: ReadonlyAr
   );
 }
 
+const styleTags = ["British Heritage", "Smart Casual", "Rain Ready", "Autumn / Winter", "Core Outerwear"] as const;
+const pairings = [
+  ["White Oxford Shirt", "Shirt"],
+  ["Burgundy Crew Neck", "Knitwear"],
+  ["Camel Chinos", "Trouser"],
+  ["Dark Denim", "Jeans"],
+  ["Brown Boots", "Footwear"],
+] as const;
+const absence = [
+  ["Outfits affected", "21"],
+  ["Capsules destabilized", "3"],
+  ["Occasions uncovered", "2"],
+] as const;
+const aestheticDna = [
+  ["Quiet Luxury", 98],
+  ["Classic Architecture", 92],
+  ["British Heritage", 74],
+  ["Avant-Garde Minimalism", 68],
+  ["Rugged Outdoor", 32],
+] as const;
+
+/** Top of the page: the photo on the left, a short profile on the right (option A). */
 function Hero() {
   const [active, setActive] = useState(0);
-  const current = portraits[active] ?? portraits[0];
-  const compatibleItems = [
-    { name: "White Oxford Shirt", kind: "Shirt", color: "#f4f4f2" },
-    { name: "Burgundy Crew Neck", kind: "Knitwear", color: "#5d1d2b" },
-    { name: "Camel Chinos", kind: "Trouser", color: "#c29b68" },
-    { name: "Dark Denim", kind: "Jeans", color: "#1e2a38" },
-    { name: "Brown Boots", kind: "Footwear", color: "#4a2e1d" },
-  ] as const;
-
+  const current = portraits[active] ?? { label: "Front", src: jacket };
 
   return (
-    <Container className="py-space-xl">
-      <a href="#" className={buttonStyles("link", "mb-space-lg self-start")}>Back to wardrobe</a>
+    <Container className="flex flex-col gap-space-lg py-space-xl">
+      <a href="#" className={buttonStyles("link", "self-start")}>
+        Back to wardrobe
+      </a>
 
       <div className="grid items-start gap-space-xl lg:grid-cols-12">
-        <section className="flex flex-col gap-space-md lg:sticky lg:top-space-xl lg:col-span-5">
-          <div className="group relative overflow-hidden rounded-xl border border-border bg-surface-container-lowest shadow-elevated">
-            <div className="absolute left-space-md top-space-md z-10">
-              <span className="inline-flex items-center gap-space-xs rounded-md border border-white/50 bg-background/75 px-space-sm py-space-xs text-tech-sm text-foreground shadow-md backdrop-blur-xl">
-                <span className="text-muted-foreground">Importance</span>
-                <span>92</span>
-                <span className="text-muted-foreground">/ 100</span>
-              </span>
-            </div>
-            <div className="absolute right-space-md top-space-md z-10">
-              <span className="inline-flex rounded-md bg-primary px-space-sm py-space-xs text-tech-sm text-primary-foreground shadow-md">
-                Hard to replace
-              </span>
-            </div>
-            <div className="relative aspect-3/4 overflow-hidden bg-surface-container">
-              <img
-                className="size-full object-cover transition duration-700 group-hover:scale-[1.02]"
-                src={current.src}
-                alt={`Waxed cotton field jacket, ${current.label.toLowerCase()}`}
-              />
-
-              <div className="absolute inset-x-space-md bottom-space-md z-20 hidden transition duration-300 lg:grid lg:grid-cols-4 lg:gap-space-sm">
-                {portraits.map((item, index) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => setActive(index)}
-                    aria-pressed={index === active}
-                    aria-label={item.label}
-                    className={cn(
-                      "aspect-square overflow-hidden rounded-lg border bg-background/40 shadow-md backdrop-blur-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                      index === active ? "border-primary opacity-100 ring-2 ring-primary ring-offset-2 ring-offset-background" : "border-white/40 opacity-50 hover:opacity-100",
-                    )}
-                  >
-                    <img className="size-full object-cover" src={item.src} alt="" />
-                  </button>
-                ))}
-              </div>
-            </div>
+        <div className="flex flex-col gap-space-md lg:col-span-5">
+          <div className="relative aspect-3/4 overflow-hidden rounded-lg border border-border bg-surface-container">
+            <img
+              className="size-full object-cover"
+              src={current.src}
+              alt={`Waxed cotton field jacket, ${current.label.toLowerCase()}`}
+            />
+            <ImageBadge>Barbour</ImageBadge>
+            <ImageBadge corner="top-right" tone="primary">
+              Hard to replace
+            </ImageBadge>
           </div>
-
-          <div className="grid grid-cols-4 gap-space-sm lg:hidden">
+          <div className="grid grid-cols-4 gap-space-sm">
             {portraits.map((item, index) => (
               <button
                 key={item.label}
@@ -326,192 +313,164 @@ function Hero() {
                 aria-pressed={index === active}
                 aria-label={item.label}
                 className={cn(
-                  "aspect-square overflow-hidden rounded-lg border bg-surface-container transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  index === active ? "border-primary opacity-100 ring-2 ring-primary ring-offset-2 ring-offset-background" : "border-border opacity-70 hover:opacity-100",
+                  "aspect-3/4 overflow-hidden rounded-lg border bg-surface-container transition",
+                  index === active ? "border-primary" : "border-border opacity-70 hover:opacity-100",
                 )}
               >
                 <img className="size-full object-cover" src={item.src} alt="" />
               </button>
             ))}
           </div>
+        </div>
 
-        </section>
-
-        <section className="flex flex-col gap-space-lg lg:col-span-7">
-          <div className="flex flex-col gap-space-sm">
-            <Eyebrow>Barbour</Eyebrow>
-            <div className="flex flex-col gap-space-xs">
-              <h1 className="text-headline-xl">Ashby Wax Jacket</h1>
-              <p className="max-w-2xl text-body-lg text-muted-foreground">
-                The jacket that anchors most of your British Heritage combinations.
-              </p>
+        <div className="flex flex-col gap-space-lg lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-space-md">
+            <Eyebrow>Barbour · Outerwear · Autumn/Winter</Eyebrow>
+            <div className="flex items-center gap-space-sm">
+              <Button variant="secondary">Edit details</Button>
+              <Button variant="secondary" className="text-destructive">
+                Delete
+              </Button>
             </div>
-
-            <div className="flex flex-wrap items-center gap-space-sm pt-space-xs">
-              {["British Heritage", "Smart Casual", "Rain Ready", "Autumn / Winter", "Core Outerwear"].map((tag) => (
-                <span
-                  key={tag}
-                  className={cn(
-                    "rounded-full border px-space-sm py-space-xs text-label-md",
-                    tag === "British Heritage"
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-surface-container-low text-foreground",
-                  )}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="grid gap-space-lg pt-space-lg">
-              <div className="grid gap-space-lg md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-                <div className="flex flex-col gap-space-xs">
-                  <span className="text-tech-sm text-muted-foreground">Gravity in personal vault</span>
-                  <h2 className="text-headline-md">Angular Piece · Indispensable in Rotation</h2>
-                </div>
-                <div className="flex items-baseline gap-space-xs md:text-right">
-                  <span className="text-headline-xl">92</span>
-                  <span className="text-tech-sm text-muted-foreground">/ 100</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-space-lg">
-                <div className="flex flex-col gap-space-xs">
-                  <span className="text-headline-md">14</span>
-                  <span className="text-tech-sm text-muted-foreground">Related outfits</span>
-                </div>
-                <div className="flex flex-col gap-space-xs">
-                  <span className="text-headline-md">3</span>
-                  <span className="text-tech-sm text-muted-foreground">Active collections</span>
-                </div>
-                <div className="flex flex-col gap-space-xs">
-                  <span className="text-headline-md">5</span>
-                  <span className="text-tech-sm text-muted-foreground">Use occasions</span>
-                </div>
-              </div>
-
-              <p className="max-w-2xl text-headline-sm italic text-muted-foreground">
-                “The jacket that articulates your rain-ready British Heritage combinations with natural authority.”
-              </p>
-
-              <div className="grid gap-space-md border-t border-border pt-space-lg">
-                <div className="flex items-center justify-between gap-space-md">
-                  <span className="inline-flex items-center gap-space-xs text-tech-sm text-muted-foreground">
-                    <span className="size-1.5 rounded-full bg-destructive" />
-                    Absence simulation
-                  </span>
-                  <span className="text-tech-sm text-destructive">Critical impact</span>
-                </div>
-                <div className="grid grid-cols-3 gap-space-lg">
-                  <div className="flex flex-col gap-space-xs">
-                    <span className="text-headline-md text-destructive">21</span>
-                    <span className="text-tech-sm text-muted-foreground">Outfits affected</span>
-                  </div>
-                  <div className="flex flex-col gap-space-xs">
-                    <span className="text-headline-md">3</span>
-                    <span className="text-tech-sm text-muted-foreground">Capsules destabilized</span>
-                  </div>
-                  <div className="flex flex-col gap-space-xs">
-                    <span className="text-headline-md">2</span>
-                    <span className="text-tech-sm text-muted-foreground">Occasions uncovered</span>
-                  </div>
-                </div>
-                <p className="text-body-sm text-muted-foreground">
-                  Diagnostic: it creates a critical void in wet-weather outerwear, destabilizing your autumn and winter rotation.
-                </p>
-              </div>
-            </div>
-            <div className="mt-space-sm flex flex-col gap-space-md rounded-xl bg-surface-container-lowest p-space-md shadow-sm">
-              <div className="flex items-start justify-between gap-space-md">
-                <div className="flex flex-col gap-space-xs">
-                  <span className="text-tech-sm text-muted-foreground">Stylistic phenotype</span>
-                  <h2 className="text-headline-sm">Aesthetic DNA Deconstruction</h2>
-                  <p className="max-w-xl text-body-md text-muted-foreground">
-                    Multi-dimensional style profile calculated across your wardrobe database.
-                  </p>
-                </div>
-                <span className="hidden text-tech-sm text-muted-foreground sm:inline">Latent Vector Decomposition</span>
-              </div>
-
-              <div className="flex flex-col gap-space-sm">
-                {[
-                  ["Quiet Luxury", 98, "bg-primary"],
-                  ["Classic Architecture", 92, "bg-primary"],
-                  ["British Heritage / Savile Tailoring", 74, "bg-surface-tint"],
-                  ["Avant-Garde Minimalism", 68, "bg-secondary"],
-                  ["Rugged Outdoor", 32, "bg-outline-variant"],
-                ].map(([name, value, fill]) => (
-                  <div key={name} className="flex flex-col gap-space-xs">
-                    <div className="flex items-center justify-between gap-space-md text-label-sm">
-                      <span>{name}</span>
-                      <span className="text-tech-sm text-foreground">{value}%</span>
-                    </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-surface-container-high">
-                      <div className={cn("h-full rounded-full", fill)} style={{ width: `${value}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid gap-space-sm border-t border-border pt-space-sm text-tech-sm text-muted-foreground sm:grid-cols-2">
-                <span>Primary harmonic: Unlined Double-Faced Waxed Cotton</span>
-                <span>Entropy: 0.12 (Ultra-Focused)</span>
-              </div>
-            </div>
-
           </div>
 
+          <div className="flex flex-col gap-space-sm">
+            <h1 className="text-headline-xl">Ashby Wax Jacket</h1>
+            <p className="max-w-2xl text-body-lg text-muted-foreground">
+              The jacket that anchors most of your British Heritage combinations.
+            </p>
+          </div>
 
-          <section className="rounded-xl border border-border bg-surface-container-lowest p-space-md shadow-sm">
-            <div className="mb-space-sm flex items-center justify-between gap-space-md">
-              <div>
-                <h2 className="text-headline-sm">Style it &amp; wardrobe intelligence</h2>
-                <p className="text-body-sm text-muted-foreground">Ready combinations from pieces already in your wardrobe.</p>
-              </div>
-              <span className="text-tech-sm text-primary">5 main pairings</span>
-            </div>
-            <div className="border-t border-border pt-space-md">
-              <div className="mb-space-sm flex items-center justify-between gap-space-md">
-                <span className="text-label-sm uppercase text-muted-foreground">Works well with</span>
-                <span className="text-tech-sm text-muted-foreground">Prendas afines</span>
-              </div>
-              <div className="flex flex-wrap gap-space-sm">
-                {compatibleItems.map((item) => (
-                  <span key={item.name} className="inline-flex items-center gap-space-sm rounded-lg border border-border bg-surface-container-low px-space-sm py-space-xs text-label-md transition hover:bg-surface-container">
-                    <span className="size-3 rounded-full border border-border" style={{ backgroundColor: item.color }} />
-                    <span>{item.name}</span>
-                    <span className="text-tech-sm text-muted-foreground">{item.kind}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
+          <div className="flex flex-wrap gap-space-sm">
+            {styleTags.map((tag, index) => (
+              <span
+                key={tag}
+                className={cn(
+                  "rounded-full border px-space-sm py-space-xs text-label-md",
+                  index === 0
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-surface-container-low text-foreground",
+                )}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
 
-            <div className="mt-space-md border-t border-border pt-space-md">
-              <div className="mb-space-sm flex items-center justify-between gap-space-md">
-                <span className="text-label-sm uppercase text-muted-foreground">Appears in outfits</span>
-                <span className="rounded-sm bg-surface-container px-space-sm py-space-xs text-tech-sm text-muted-foreground">14 outfits available</span>
-              </div>
-              <div className="grid gap-space-sm md:grid-cols-3">
-                {outfits.map(([title, meta, image], index) => (
-                  <article key={title} className="overflow-hidden rounded-lg border border-border bg-surface-container-low transition hover:border-primary/40">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-surface-container">
-                      <img className="size-full object-cover" src={image} alt={title} />
-                      <ImageBadge tone="primary">Outfit {index + 1}</ImageBadge>
-                    </div>
-                    <div className="flex flex-col gap-space-xs p-space-sm">
-                      <span className="text-label-md text-foreground">{title}</span>
-                      <span className="text-tech-sm text-muted-foreground">{meta}</span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-        </section>
+          <SpecGrid
+            items={[
+              { label: "Importance", value: "92 / 100" },
+              { label: "Outfits", value: "14" },
+              { label: "Collections", value: "3" },
+              { label: "Occasions", value: "5" },
+            ]}
+          />
+
+          <p className="max-w-2xl text-headline-sm italic text-muted-foreground">
+            “It articulates your rain-ready British Heritage combinations with natural authority.”
+          </p>
+
+          <div className="flex flex-col gap-space-xs">
+            <Eyebrow>Works well with</Eyebrow>
+            <p className="text-body-md">{pairings.map(([name]) => name).join(" · ")}</p>
+            <a href="#style-it" className={buttonStyles("link", "self-start [&_svg]:size-4")}>
+              See how to style it
+              <ArrowRight aria-hidden />
+            </a>
+          </div>
+
+          <div className="flex flex-wrap gap-space-sm">
+            <Button>Log outfit today</Button>
+            <Button variant="secondary">Build an outfit with it</Button>
+          </div>
+        </div>
       </div>
     </Container>
   );
 }
+
+/** Pairings and the outfits it appears in: moved out of the hero column. */
+function StyleIt() {
+  return (
+    <Section tone="muted" id="style-it">
+      <div className="flex flex-col gap-space-lg">
+        <SectionHeader
+          eyebrow="Style it"
+          title="What it works with, and where it already lives."
+          description="Pieces from your wardrobe that pair with it, and the outfits it is part of."
+        />
+        <div className="grid gap-gutter lg:grid-cols-12">
+          <Card className="lg:col-span-4">
+            <h3 className="text-headline-sm">Works well with</h3>
+            <ul className="flex flex-col gap-space-sm">
+              {pairings.map(([name, kind]) => (
+                <li key={name} className="flex items-center justify-between gap-space-md text-body-md">
+                  <span>{name}</span>
+                  <span className="text-tech-sm text-muted-foreground">{kind}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+          <div className="grid gap-gutter md:grid-cols-3 lg:col-span-8">
+            {outfits.map(([title, meta, image], index) => (
+              <Card key={title} className="p-space-md">
+                <div className="relative aspect-square overflow-hidden rounded-lg bg-surface-container">
+                  <img className="size-full object-cover" src={image} alt={title} />
+                  <ImageBadge tone="primary">Outfit {index + 1}</ImageBadge>
+                </div>
+                <div className="flex flex-col gap-space-xs">
+                  <h3 className="text-headline-sm">{title}</h3>
+                  <span className="text-tech-sm text-muted-foreground">{meta}</span>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/** What it means for the wardrobe: absence impact and aesthetic DNA, side by side. */
+function Influence() {
+  return (
+    <Section>
+      <div className="flex flex-col gap-space-lg">
+        <SectionHeader
+          eyebrow="Its weight in the wardrobe"
+          title="What it holds up, and what it says about you."
+          description="Sample figures: the backend has no endpoint for these yet."
+        />
+        <div className="grid gap-gutter md:grid-cols-2">
+          <Card>
+            <Eyebrow>If it went missing</Eyebrow>
+            <h3 className="text-headline-sm text-destructive">Critical impact</h3>
+            <div className="grid grid-cols-3 gap-space-md">
+              {absence.map(([label, value]) => (
+                <div key={label} className="flex flex-col gap-space-xs">
+                  <span className="text-headline-md">{value}</span>
+                  <span className="text-tech-sm text-muted-foreground">{label}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-body-sm text-muted-foreground">
+              It leaves a gap in wet-weather outerwear and unsettles your autumn and winter rotation.
+            </p>
+          </Card>
+          <Card>
+            <Eyebrow>Aesthetic DNA</Eyebrow>
+            <div className="flex flex-col gap-space-md">
+              {aestheticDna.map(([name, value]) => (
+                <AlignmentBar key={name} name={name} value={value} />
+              ))}
+            </div>
+          </Card>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
 function IdentityMatch() {
   return (
     <Section tone="muted">
@@ -677,7 +636,7 @@ function WardrobeNetwork() {
             </span>
             <span className="rounded-full border border-border bg-background/90 px-space-sm py-space-xs text-center shadow-elevated backdrop-blur">
               <span className="block text-label-md text-ink">Ashby Wax Jacket</span>
-              <span className="block text-tech-sm text-muted-foreground">Core piece Â· 92 / 100</span>
+              <span className="block text-tech-sm text-muted-foreground">Core piece · 92 / 100</span>
             </span>
           </button>
 
@@ -794,7 +753,7 @@ function TechnicalAnalysis() {
 }
 
 export function GarmentLab() {
-  return <><Hero /><IdentityMatch /><WardrobeNetwork /><ImpactAndSeason /><CollectionsAndOutfits /><FutureEvolution /><TechnicalAnalysis /></>;
+  return <><Hero /><StyleIt /><Influence /><IdentityMatch /><WardrobeNetwork /><ImpactAndSeason /><CollectionsAndOutfits /><FutureEvolution /><TechnicalAnalysis /></>;
 }
 
 
