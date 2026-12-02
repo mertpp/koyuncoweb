@@ -259,7 +259,6 @@ function RecommendationList({ title, items }: { title: string; items: ReadonlyAr
   );
 }
 
-const styleTags = ["British Heritage", "Smart Casual", "Rain Ready", "Autumn / Winter", "Core Outerwear"] as const;
 const pairings = [
   ["White Oxford Shirt", "Shirt"],
   ["Burgundy Crew Neck", "Knitwear"],
@@ -280,29 +279,21 @@ const aestheticDna = [
   ["Rugged Outdoor", 32],
 ] as const;
 
-/** Top of the page: the photo on the left, a short profile on the right (option A). */
+/** Top of the page: the photo leads, the column beside it stays almost empty. */
 function Hero() {
   const [active, setActive] = useState(0);
   const current = portraits[active] ?? { label: "Front", src: jacket };
 
   return (
-    <Container className="flex flex-col gap-space-lg py-space-xl">
-      <a href="#" className={buttonStyles("link", "self-start")}>
-        Back to wardrobe
-      </a>
-
+    <Container className="py-space-xl">
       <div className="grid items-start gap-space-xl lg:grid-cols-12">
-        <div className="flex flex-col gap-space-md lg:col-span-5">
-          <div className="relative aspect-3/4 overflow-hidden rounded-lg border border-border bg-surface-container">
+        <div className="flex flex-col gap-space-sm lg:col-span-7">
+          <div className="relative aspect-4/5 overflow-hidden rounded-lg bg-surface-container">
             <img
               className="size-full object-cover"
               src={current.src}
               alt={`Waxed cotton field jacket, ${current.label.toLowerCase()}`}
             />
-            <ImageBadge>Barbour</ImageBadge>
-            <ImageBadge corner="top-right" tone="primary">
-              Hard to replace
-            </ImageBadge>
           </div>
           <div className="grid grid-cols-4 gap-space-sm">
             {portraits.map((item, index) => (
@@ -313,8 +304,8 @@ function Hero() {
                 aria-pressed={index === active}
                 aria-label={item.label}
                 className={cn(
-                  "aspect-3/4 overflow-hidden rounded-lg border bg-surface-container transition",
-                  index === active ? "border-primary" : "border-border opacity-70 hover:opacity-100",
+                  "aspect-square overflow-hidden rounded-lg bg-surface-container transition",
+                  index === active ? "opacity-100" : "opacity-50 hover:opacity-100",
                 )}
               >
                 <img className="size-full object-cover" src={item.src} alt="" />
@@ -323,73 +314,35 @@ function Hero() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-space-md lg:col-span-7">
+        <div className="flex flex-col gap-space-xl lg:sticky lg:top-space-xl lg:col-span-5 lg:pt-space-xl">
+          <a href="#" className={buttonStyles("link", "self-start")}>
+            Back to wardrobe
+          </a>
+
           <header className="flex flex-col gap-space-sm">
-            <div className="flex flex-wrap items-center justify-between gap-space-md">
-              <Eyebrow>Barbour · Outerwear · Autumn/Winter</Eyebrow>
-              <div className="flex items-center gap-space-sm">
-                <Button variant="secondary">Edit details</Button>
-                <Button variant="secondary" className="text-destructive">
-                  Delete
-                </Button>
-              </div>
-            </div>
+            <Eyebrow>Barbour</Eyebrow>
             <h1 className="text-headline-xl">Ashby Wax Jacket</h1>
             <p className="text-headline-sm italic text-muted-foreground">
-              The jacket that anchors most of your British Heritage combinations.
+              The jacket that anchors your British Heritage combinations.
             </p>
           </header>
 
-          <div className="flex flex-wrap gap-space-sm">
-            {styleTags.map((tag, index) => (
-              <span
-                key={tag}
-                className={cn(
-                  "rounded-full border px-space-sm py-space-xs text-label-md",
-                  index === 0
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-surface-container-low text-foreground",
-                )}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          <p className="text-tech-sm text-muted-foreground">Outerwear · Autumn/Winter · 14 outfits · 3 collections</p>
 
-          <div className="flex flex-col gap-space-sm border-t border-border pt-space-md">
-            <span className="text-label-sm uppercase text-muted-foreground">In your wardrobe</span>
-            <dl className="grid grid-cols-2 gap-space-md sm:grid-cols-4">
-              {[
-                ["Importance", "92 / 100"],
-                ["Outfits", "14"],
-                ["Collections", "3"],
-                ["Occasions", "5"],
-              ].map(([label, value]) => (
-                <div key={label} className="flex flex-col gap-space-xs">
-                  <dt className="text-tech-sm text-muted-foreground">{label}</dt>
-                  <dd className="text-headline-md">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="flex flex-col gap-space-sm border-t border-border pt-space-md">
-            <span className="text-label-sm uppercase text-muted-foreground">Works well with</span>
-            <div className="flex flex-wrap gap-space-sm">
-              {pairings.map(([name]) => (
-                <span
-                  key={name}
-                  className="rounded-full border border-border bg-background px-space-sm py-space-xs text-label-md text-foreground"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-space-sm border-t border-border pt-space-md">
+          <div className="flex flex-col gap-space-sm">
             <Button>Log outfit today</Button>
-            <Button variant="secondary">Build an outfit with it</Button>
+            <a href="#style-it" className={buttonStyles("secondary")}>
+              See how to style it
+            </a>
+          </div>
+
+          <div className="flex items-center gap-space-lg">
+            <a href="#" className={buttonStyles("link")}>
+              Edit details
+            </a>
+            <a href="#" className={buttonStyles("link", "text-destructive")}>
+              Delete
+            </a>
           </div>
         </div>
       </div>
