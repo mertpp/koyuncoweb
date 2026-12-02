@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown, GitBranch } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { Button, buttonStyles } from "@/shared/components/koyun/button";
-import { Card, ImageBadge, SpecGrid } from "@/shared/components/koyun/card";
+import { Card, ImageBadge } from "@/shared/components/koyun/card";
 import { Container, Eyebrow, Section, SectionHeader } from "@/shared/components/koyun/layout";
 import { cn } from "@/shared/lib/utils";
 
@@ -323,23 +323,22 @@ function Hero() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-space-lg lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-space-md">
-            <Eyebrow>Barbour · Outerwear · Autumn/Winter</Eyebrow>
-            <div className="flex items-center gap-space-sm">
-              <Button variant="secondary">Edit details</Button>
-              <Button variant="secondary" className="text-destructive">
-                Delete
-              </Button>
+        <div className="flex flex-col gap-space-md lg:col-span-7">
+          <header className="flex flex-col gap-space-sm">
+            <div className="flex flex-wrap items-center justify-between gap-space-md">
+              <Eyebrow>Barbour · Outerwear · Autumn/Winter</Eyebrow>
+              <div className="flex items-center gap-space-sm">
+                <Button variant="secondary">Edit details</Button>
+                <Button variant="secondary" className="text-destructive">
+                  Delete
+                </Button>
+              </div>
             </div>
-          </div>
-
-          <div className="flex flex-col gap-space-sm">
             <h1 className="text-headline-xl">Ashby Wax Jacket</h1>
-            <p className="max-w-2xl text-body-lg text-muted-foreground">
+            <p className="text-headline-sm italic text-muted-foreground">
               The jacket that anchors most of your British Heritage combinations.
             </p>
-          </div>
+          </header>
 
           <div className="flex flex-wrap gap-space-sm">
             {styleTags.map((tag, index) => (
@@ -357,29 +356,38 @@ function Hero() {
             ))}
           </div>
 
-          <SpecGrid
-            items={[
-              { label: "Importance", value: "92 / 100" },
-              { label: "Outfits", value: "14" },
-              { label: "Collections", value: "3" },
-              { label: "Occasions", value: "5" },
-            ]}
-          />
-
-          <p className="max-w-2xl text-headline-sm italic text-muted-foreground">
-            “It articulates your rain-ready British Heritage combinations with natural authority.”
-          </p>
-
-          <div className="flex flex-col gap-space-xs">
-            <Eyebrow>Works well with</Eyebrow>
-            <p className="text-body-md">{pairings.map(([name]) => name).join(" · ")}</p>
-            <a href="#style-it" className={buttonStyles("link", "self-start [&_svg]:size-4")}>
-              See how to style it
-              <ArrowRight aria-hidden />
-            </a>
+          <div className="flex flex-col gap-space-sm border-t border-border pt-space-md">
+            <span className="text-label-sm uppercase text-muted-foreground">In your wardrobe</span>
+            <dl className="grid grid-cols-2 gap-space-md sm:grid-cols-4">
+              {[
+                ["Importance", "92 / 100"],
+                ["Outfits", "14"],
+                ["Collections", "3"],
+                ["Occasions", "5"],
+              ].map(([label, value]) => (
+                <div key={label} className="flex flex-col gap-space-xs">
+                  <dt className="text-tech-sm text-muted-foreground">{label}</dt>
+                  <dd className="text-headline-md">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <div className="flex flex-wrap gap-space-sm">
+          <div className="flex flex-col gap-space-sm border-t border-border pt-space-md">
+            <span className="text-label-sm uppercase text-muted-foreground">Works well with</span>
+            <div className="flex flex-wrap gap-space-sm">
+              {pairings.map(([name]) => (
+                <span
+                  key={name}
+                  className="rounded-full border border-border bg-background px-space-sm py-space-xs text-label-md text-foreground"
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-space-sm border-t border-border pt-space-md">
             <Button>Log outfit today</Button>
             <Button variant="secondary">Build an outfit with it</Button>
           </div>
