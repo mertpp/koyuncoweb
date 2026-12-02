@@ -311,7 +311,7 @@ function Hero() {
             <Eyebrow>Barbour · Outerwear</Eyebrow>
             <h1 className="text-headline-xl">Ashby Wax Jacket</h1>
             <p className="text-headline-sm italic text-muted-foreground">
-              The jacket that anchors your British Heritage combinations.
+              For wet mornings and long walks, since 2021.
             </p>
           </header>
 
