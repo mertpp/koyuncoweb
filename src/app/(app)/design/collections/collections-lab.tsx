@@ -169,7 +169,8 @@ function RecentBlock({ collection, offset }: { collection: Collection; offset: n
       <div className="flex flex-col items-start gap-space-sm lg:col-span-3">
         <StyleLine collection={collection} />
         <h2 className="text-headline-lg">
-          <a href="#" className="hover:underline hover:decoration-border hover:underline-offset-4">
+          {/* No underline on titles: the photos zoom on hover, that is enough of a signal. */}
+          <a href="#">
             {collection.name}
           </a>
         </h2>
@@ -227,7 +228,7 @@ function Cover({ collection, index }: { collection: Collection; index: number })
       )}
       <StyleLine collection={collection} />
       <h3 className="text-headline-sm font-normal">
-        <a href="#" className="group-hover:underline group-hover:decoration-border group-hover:underline-offset-4">
+        <a href="#">
           {collection.name}
         </a>
       </h3>
