@@ -1,13 +1,7 @@
 ﻿"use client";
 
 import { ArrowRight, ChevronDown } from "lucide-react";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type RefObject,
-} from "react";
+import { useRef, useState } from "react";
 
 import { buttonStyles } from "@/shared/components/koyun/button";
 import {
@@ -24,6 +18,7 @@ import {
   Section,
   SectionHeader,
 } from "@/shared/components/koyun/layout";
+import { Reveal, useInView } from "@/shared/components/koyun/reveal";
 import { cn } from "@/shared/lib/utils";
 
 // Garment detail design lab. Sample data only: every text, number and list below will come
@@ -166,57 +161,6 @@ const outfits = [
   ],
   ["Wet Morning Uniform", "Rain · Worn 3 times", jacket],
 ] as const;
-
-// --- Quiet motion -------------------------------------------------------------------------
-
-/** True once the element has entered the screen. Never turns false again. */
-function useInView(ref: RefObject<HTMLElement | null>) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) {
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [ref]);
-  return inView;
-}
-
-/** Fades and lifts its content once, as it enters the screen. Off with reduced motion. */
-function Reveal({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const shown = useInView(ref);
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        "transition duration-1000 ease-out motion-reduce:transition-none",
-        shown
-          ? "translate-y-0 opacity-100"
-          : "translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}
 
 // --- Product sheet ------------------------------------------------------------------------
 

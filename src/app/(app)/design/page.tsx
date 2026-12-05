@@ -4,9 +4,13 @@ import type { ReactNode } from "react";
 
 import { Button as KoyunButton, buttonStyles } from "@/shared/components/koyun/button";
 import { Card, GarmentCard, ImageBadge, SpecGrid, SpecRow } from "@/shared/components/koyun/card";
+import { Drawer } from "@/shared/components/koyun/drawer";
 import { ErrorState } from "@/shared/components/koyun/error-state";
 import { Field, Input, Select, Textarea } from "@/shared/components/koyun/field";
+import { Fold } from "@/shared/components/koyun/fold";
 import { Block, Eyebrow, Section, SectionHeader } from "@/shared/components/koyun/layout";
+import { LookCard, LookMoreTile } from "@/shared/components/koyun/look-card";
+import { Reveal } from "@/shared/components/koyun/reveal";
 import { StepHeader } from "@/shared/components/koyun/steps";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
@@ -116,9 +120,23 @@ export default function DesignPage() {
           Todos los tokens montados. Si algo de una pantalla no se parece a esto, la pantalla está
           mal. Reglas en doc/DESIGN.md, sección «Decisiones de KoyunCo».
         </p>
-        <Link href="/design/wardrobe" className={buttonStyles("link", "self-start")}>
-          Wardrobe design lab (sample data)
-        </Link>
+        <nav className="flex flex-wrap gap-space-lg" aria-label="Design labs (sample data)">
+          <Link href="/design/wardrobe" className={buttonStyles("link")}>
+            Wardrobe
+          </Link>
+          <Link href="/design/garment" className={buttonStyles("link")}>
+            Garment
+          </Link>
+          <Link href="/design/collections" className={buttonStyles("link")}>
+            Collections
+          </Link>
+          <Link href="/design/collection" className={buttonStyles("link")}>
+            Collection
+          </Link>
+          <Link href="/design/outfit-builder" className={buttonStyles("link")}>
+            Outfit builder
+          </Link>
+        </nav>
       </header>
 
       <CatalogSection title="Tipografía">
@@ -349,6 +367,55 @@ export default function DesignPage() {
             title="Ashby Wax Jacket"
             footer="GarmentCard · brand label, Draft status top-right"
           />
+        </div>
+      </CatalogSection>
+
+      <CatalogSection title="Collection pieces">
+        <p className="max-w-2xl text-body-md text-muted-foreground">
+          LookCard, LookMoreTile, Fold, Drawer and Reveal. Used by the collection list, the
+          collection page and the outfit builder.
+        </p>
+        <div className="grid grid-cols-2 gap-gutter md:grid-cols-4">
+          <LookCard
+            href="#"
+            lead={{ src: sampleImage, alt: "Outfit lead photo" }}
+            strip={[
+              { src: sampleImage, alt: "Jacket" },
+              { src: sampleImage, alt: "Shirt" },
+              { src: sampleImage, alt: "Trousers" },
+            ]}
+            caption={<span className="text-body-sm text-muted-foreground">LookCard · with strip</span>}
+          />
+          <LookCard
+            href="#"
+            lead={{ src: sampleImage, alt: "Outfit lead photo" }}
+            caption={<span className="text-body-sm text-muted-foreground">LookCard · lead only</span>}
+          />
+          <LookMoreTile href="#" count={6} label="more outfits" />
+        </div>
+        <Reveal className="max-w-3xl">
+          <Fold label="Left out · 2">
+            <p className="text-body-md text-muted-foreground">
+              Fold · secondary content behind a hairline. Closed by default.
+            </p>
+          </Fold>
+        </Reveal>
+        <div className="flex flex-wrap gap-space-sm">
+          <Drawer
+            title="Add pieces"
+            description="Drawer · side=&quot;right&quot;"
+            trigger={<KoyunButton variant="secondary">Open right drawer</KoyunButton>}
+          >
+            <p className="text-body-md text-muted-foreground">Search, filters and the wardrobe grid go here.</p>
+          </Drawer>
+          <Drawer
+            side="bottom"
+            title="Top"
+            description="Drawer · side=&quot;bottom&quot; (mobile)"
+            trigger={<KoyunButton variant="secondary">Open bottom drawer</KoyunButton>}
+          >
+            <p className="text-body-md text-muted-foreground">One category in a horizontal row.</p>
+          </Drawer>
         </div>
       </CatalogSection>
 

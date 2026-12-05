@@ -53,11 +53,15 @@ unmigrated; it becomes an error afterwards.
 | Search box with icon | `SearchField` (`koyun/filters.tsx`) |
 | Pickable colour circles, several at once | `ColorSwatches` (`koyun/filters.tsx`) |
 | "Refine" toggle with active-filter count | `RefineButton` (`koyun/filters.tsx`) |
-| Trying variants of a screen with sample data | A design lab under `/design/…`. Sample data lives only there. `/design/wardrobe` is the **target design of the wardrobe**: keep it, improve it, never delete it |
+| Trying variants of a screen with sample data | A design lab under `/design/…`. Sample data lives only there. `/design/wardrobe` is the **target design of the wardrobe**: keep it, improve it, never delete it. The same holds for `/design/garment`, `/design/collections` (list), `/design/collection` (one collection) and `/design/outfit-builder` |
 | The wardrobe grid with its remembered size switch | `WardrobeGallery` (feature, `src/features/garment/components/`) |
 | Step indicator of a short guided flow | `StepHeader` (`koyun/steps.tsx`) |
 | A screen that could not load | `ErrorState` (`koyun/error-state.tsx`); the error boundaries use `UnreachableState` (`koyun/unreachable.tsx`: retry + go home) |
 | Garment photo gallery, photo slots, setup flow | Garment feature, not shared: `GarmentGallery`, `GarmentSetup`, `GarmentFields` (details form, shared by the review step and `EditGarment`) (`src/features/garment/components/`) |
+| An outfit: lead 3:4 photo, optional strip of three pieces | `LookCard` (`koyun/look-card.tsx`); `LookMoreTile` closes a row with "+N more outfits" so it never grows sideways |
+| Secondary content folded behind a hairline ("Left out", "Archived") | `Fold` (`koyun/fold.tsx`, closed by default) |
+| A panel over the page | `Drawer` (`koyun/drawer.tsx`): `side="right"` for a working panel on desktop ("Add pieces"), `side="bottom"` for a short mobile panel that keeps the page visible (outfit builder). Controlled (`open`, `onOpenChange`) or with its own `trigger` |
+| Quiet entrance on scroll | `Reveal` (`koyun/reveal.tsx`); `useInView` when a component needs the flag itself |
 | Form field: label, control, hint or error | `Field` + `Input` / `Textarea` / `Select` (`koyun/field.tsx`) |
 | Sign-in with Microsoft Entra | `SignInButton` (`src/features/session/sign-in-button.tsx`) |
 
