@@ -1,12 +1,29 @@
 ﻿"use client";
 
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 
 import { buttonStyles } from "@/shared/components/koyun/button";
-import { Card, ColorDots, ImageBadge, SpecRow } from "@/shared/components/koyun/card";
+import {
+  Card,
+  ColorDots,
+  ImageBadge,
+  SpecRow,
+} from "@/shared/components/koyun/card";
 import { SegmentedControl } from "@/shared/components/koyun/garment-grid";
-import { Block, Container, Eyebrow, Section, SectionHeader } from "@/shared/components/koyun/layout";
+import {
+  Block,
+  Container,
+  Eyebrow,
+  Section,
+  SectionHeader,
+} from "@/shared/components/koyun/layout";
 import { cn } from "@/shared/lib/utils";
 
 // Garment detail design lab. Sample data only: every text, number and list below will come
@@ -15,7 +32,8 @@ import { cn } from "@/shared/lib/utils";
 // The page tells three stories in order: what the garment is (the product sheet), how it fits
 // the wardrobe (Usage) and what it says about you (Identity, ending in shoppable directions).
 
-const photo = (key: string) => `https://lh3.googleusercontent.com/aida-public/${key}`;
+const photo = (key: string) =>
+  `https://lh3.googleusercontent.com/aida-public/${key}`;
 
 const jacket = photo(
   "AB6AXuA3Mj4_TBxFSPCKJjitVaCB3PKM8h9PJdtZZuUpadZnzjWMuiIvJp3ygerrK2EjLX0ea_wD5xWl-0LWYIyhTxVUlfdJYdOJzST4u5wegJ16sazTVVUOsP1nm1JpfSGMzoTy6-POszQxC-6c9Rfcf7KEmA7TSW5f7tO0IqlnsRzh9gUPcsJP6udyZK8ZndzsrzgH6PH7cGAvj7g_WuQzTdljfTEcmip7ODQoDasZ9vU",
@@ -55,7 +73,12 @@ const portraits = [
   },
 ] as const;
 
-const tags = ["British Heritage", "Rain ready", "Autumn / Winter", "Size M"] as const;
+const tags = [
+  "British Heritage",
+  "Rain ready",
+  "Autumn / Winter",
+  "Size M",
+] as const;
 
 const glance = [
   { label: "Identity", value: "Very you · Hard to replace", href: "#identity" },
@@ -110,7 +133,12 @@ const coverageLegend: ReadonlyArray<readonly [Coverage, string]> = [
 
 const collections = [
   ["01", "Northern Autumn", "Core", "Here it is the everyday weather anchor."],
-  ["02", "Quiet Architecture", "Member", "Adds utility without breaking the calm."],
+  [
+    "02",
+    "Quiet Architecture",
+    "Member",
+    "Adds utility without breaking the calm.",
+  ],
   ["03", "British Country", "Member", "Weather-ready heritage. A natural fit."],
 ] as const;
 
@@ -165,7 +193,13 @@ function useInView(ref: RefObject<HTMLElement | null>) {
 }
 
 /** Fades and lifts its content once, as it enters the screen. Off with reduced motion. */
-function Reveal({ className, children }: { className?: string; children: ReactNode }) {
+function Reveal({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const shown = useInView(ref);
   return (
@@ -216,7 +250,9 @@ function Hero() {
                 aria-label={item.label}
                 className={cn(
                   "aspect-square overflow-hidden rounded-lg border bg-surface-container transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  index === active ? "border-primary" : "border-border opacity-70 hover:opacity-100",
+                  index === active
+                    ? "border-primary"
+                    : "border-border opacity-70 hover:opacity-100",
                 )}
               >
                 <img className="size-full object-cover" src={item.src} alt="" />
@@ -241,7 +277,8 @@ function Hero() {
           <div className="flex flex-col gap-space-sm">
             <h1 className="text-headline-xl">Ashby Wax Jacket</h1>
             <p className="text-body-lg text-muted-foreground">
-              The jacket that anchors most of your British Heritage combinations.
+              The jacket that anchors most of your British Heritage
+              combinations.
             </p>
           </div>
 
@@ -274,7 +311,9 @@ function Hero() {
                 className="group flex items-baseline gap-space-md border-b border-border py-space-md last:border-b-0 last:pb-0"
               >
                 <Eyebrow className="w-28 shrink-0">{row.label}</Eyebrow>
-                <span className="flex-1 text-body-md font-medium">{row.value}</span>
+                <span className="flex-1 text-body-md font-medium">
+                  {row.value}
+                </span>
                 <ArrowRight
                   aria-hidden
                   className="size-4 self-center text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary"
@@ -286,8 +325,8 @@ function Hero() {
           <div className="flex flex-col gap-space-md pt-space-lg">
             <Eyebrow>The garment</Eyebrow>
             <p className="text-body-lg">
-              Classic Barbour field jacket in waxed cotton, corduroy collar, two-way zip with
-              press-stud storm flap, bellows pockets.
+              Classic Barbour field jacket in waxed cotton, corduroy collar,
+              two-way zip with press-stud storm flap, bellows pockets.
             </p>
             <dl className="flex flex-col divide-y divide-border *:py-space-sm">
               <SpecRow
@@ -332,7 +371,9 @@ function SeasonCoverage() {
             <span
               className={cn(
                 "text-body-sm",
-                index === currentMonth ? "font-medium text-primary-deep" : "text-muted-foreground",
+                index === currentMonth
+                  ? "font-medium text-primary-deep"
+                  : "text-muted-foreground",
               )}
             >
               {month}
@@ -356,9 +397,17 @@ function Collections() {
   return (
     <ul className="flex flex-col">
       {collections.map(([index, name, role, note]) => (
-        <li key={name} className="border-t border-border py-space-md first:border-t-0 first:pt-0">
-          <a href="#" className="grid grid-cols-12 items-baseline gap-x-space-md gap-y-space-xs">
-            <span className="col-span-1 text-body-sm text-muted-foreground">{index}</span>
+        <li
+          key={name}
+          className="border-t border-border py-space-md first:border-t-0 first:pt-0"
+        >
+          <a
+            href="#"
+            className="grid grid-cols-12 items-baseline gap-x-space-md gap-y-space-xs"
+          >
+            <span className="col-span-1 text-body-sm text-muted-foreground">
+              {index}
+            </span>
             <h4 className="col-span-9 text-headline-sm">{name}</h4>
             <span
               className={cn(
@@ -368,7 +417,9 @@ function Collections() {
             >
               {role}
             </span>
-            <p className="col-span-11 col-start-2 text-body-md text-muted-foreground">{note}</p>
+            <p className="col-span-11 col-start-2 text-body-md text-muted-foreground">
+              {note}
+            </p>
           </a>
         </li>
       ))}
@@ -423,7 +474,8 @@ const mapNodes: readonly MapNode[] = [
     title: "Raw Selvedge Denim",
     kind: "Garment",
     affinity: "Worn together 11 times",
-    description: "Grounds the jacket with a relaxed base and keeps it from feeling too formal.",
+    description:
+      "Grounds the jacket with a relaxed base and keeps it from feeling too formal.",
     position: "left-[36%] top-[32%]",
     image: denim,
     resonant: true,
@@ -443,7 +495,8 @@ const mapNodes: readonly MapNode[] = [
     title: "Alden 990",
     kind: "Garment",
     affinity: "Worn together 8 times",
-    description: "Adds polished weight below the jacket: wet weather becomes classic menswear.",
+    description:
+      "Adds polished weight below the jacket: wet weather becomes classic menswear.",
     position: "left-[40%] top-[66%]",
     image: boots,
     resonant: true,
@@ -453,7 +506,8 @@ const mapNodes: readonly MapNode[] = [
     title: "Boiled Wool Trouser",
     kind: "Garment",
     affinity: "Worn together 5 times",
-    description: "Keeps the outfit warm while reducing the jacket's ruggedness.",
+    description:
+      "Keeps the outfit warm while reducing the jacket's ruggedness.",
     position: "left-[66%] top-[62%]",
     image: wool,
     resonant: true,
@@ -463,7 +517,8 @@ const mapNodes: readonly MapNode[] = [
     title: "Northern Autumn",
     kind: "Collection",
     affinity: "Core piece",
-    description: "The collection where this jacket is the everyday weather anchor.",
+    description:
+      "The collection where this jacket is the everyday weather anchor.",
     position: "left-[72%] top-[16%]",
     resonant: true,
   },
@@ -481,7 +536,8 @@ const mapNodes: readonly MapNode[] = [
     title: "Rainy commute",
     kind: "Occasion",
     affinity: "Practical",
-    description: "Useful, but less defining: wet-weather transit rather than a signature moment.",
+    description:
+      "Useful, but less defining: wet-weather transit rather than a signature moment.",
     position: "left-[22%] top-[86%]",
     resonant: false,
   },
@@ -496,21 +552,27 @@ const mapNodes: readonly MapNode[] = [
   },
 ];
 
-const ringClass = "transition duration-1000 ease-out motion-reduce:transition-none";
+const ringClass =
+  "transition duration-1000 ease-out motion-reduce:transition-none";
 
 function WardrobeMap() {
   const ref = useRef<HTMLDivElement>(null);
   const shown = useInView(ref);
   const [mode, setMode] = useState<NetworkMode>("all");
   const [activeId, setActiveId] = useState<string>(mapNodes[0]?.id ?? "");
-  const activeNode = mapNodes.find((node) => node.id === activeId) ?? mapNodes[0];
+  const activeNode =
+    mapNodes.find((node) => node.id === activeId) ?? mapNodes[0];
 
   return (
     <div
       ref={ref}
       className="relative h-[560px] select-none overflow-hidden rounded-lg border border-border bg-surface-container-lowest shadow-elevated"
     >
-      <svg className="absolute inset-0 size-full text-outline-variant" aria-hidden preserveAspectRatio="none">
+      <svg
+        className="absolute inset-0 size-full text-outline-variant"
+        aria-hidden
+        preserveAspectRatio="none"
+      >
         {[
           ["18%", "22%", "3 4", "1", 0],
           ["31%", "35%", "2 4", "0.7", 150],
@@ -526,7 +588,10 @@ function WardrobeMap() {
             stroke="currentColor"
             strokeDasharray={String(dash)}
             className={ringClass}
-            style={{ opacity: shown ? Number(strength) : 0, transitionDelay: `${delay}ms` }}
+            style={{
+              opacity: shown ? Number(strength) : 0,
+              transitionDelay: `${delay}ms`,
+            }}
           />
         ))}
         {[
@@ -544,28 +609,45 @@ function WardrobeMap() {
             stroke="var(--primary)"
             strokeDasharray="2 3"
             className={ringClass}
-            style={{ opacity: shown ? 0.35 : 0, transitionDelay: `${600 + index * 150}ms` }}
+            style={{
+              opacity: shown ? 0.35 : 0,
+              transitionDelay: `${600 + index * 150}ms`,
+            }}
           />
         ))}
       </svg>
 
       <div className="absolute right-space-md top-space-md z-30">
-        <SegmentedControl label="Network lens" options={networkModes} value={mode} onChange={setMode} />
+        <SegmentedControl
+          label="Network lens"
+          options={networkModes}
+          value={mode}
+          onChange={setMode}
+        />
       </div>
 
       <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
         <div className="size-32 rounded-full border-2 border-primary bg-background p-space-xs shadow-elevated">
-          <img className="size-full rounded-full object-cover" src={jacket} alt="Ashby Wax Jacket" />
+          <img
+            className="size-full rounded-full object-cover"
+            src={jacket}
+            alt="Ashby Wax Jacket"
+          />
         </div>
       </div>
 
       {/* The wrapper fades in; the nodes keep their own dimming for the lens buttons. */}
       <div
-        className={cn(ringClass, "absolute inset-0 delay-1000", shown ? "opacity-100" : "opacity-0 motion-reduce:opacity-100")}
+        className={cn(
+          ringClass,
+          "absolute inset-0 delay-1000",
+          shown ? "opacity-100" : "opacity-0 motion-reduce:opacity-100",
+        )}
       >
         {mapNodes.map((node) => {
           const dimmed =
-            (mode === "core" && !node.resonant) || (mode === "strongest" && node.kind !== "Garment");
+            (mode === "core" && !node.resonant) ||
+            (mode === "strongest" && node.kind !== "Garment");
           return (
             <button
               key={node.id}
@@ -582,18 +664,33 @@ function WardrobeMap() {
               <span
                 className={cn(
                   "flex items-center gap-space-sm rounded-full border bg-surface-container-lowest shadow-elevated",
-                  node.image ? "p-space-xs pr-space-md" : "px-space-md py-space-xs",
+                  node.image
+                    ? "p-space-xs pr-space-md"
+                    : "px-space-md py-space-xs",
                   activeId === node.id ? "border-primary" : "border-border",
                 )}
               >
                 {node.image ? (
-                  <img className="size-10 rounded-full border border-border object-cover" src={node.image} alt="" />
+                  <img
+                    className="size-10 rounded-full border border-border object-cover"
+                    src={node.image}
+                    alt=""
+                  />
                 ) : (
-                  <span className={cn("size-2 rounded-full", node.resonant ? "bg-primary" : "bg-outline")} />
+                  <span
+                    className={cn(
+                      "size-2 rounded-full",
+                      node.resonant ? "bg-primary" : "bg-outline",
+                    )}
+                  />
                 )}
                 <span className="flex flex-col text-left">
-                  <span className="text-body-sm font-medium text-ink">{node.title}</span>
-                  <span className="text-body-sm text-muted-foreground">{node.kind}</span>
+                  <span className="text-body-sm font-medium text-ink">
+                    {node.title}
+                  </span>
+                  <span className="text-body-sm text-muted-foreground">
+                    {node.kind}
+                  </span>
                 </span>
               </span>
             </button>
@@ -605,10 +702,14 @@ function WardrobeMap() {
         <div className="absolute bottom-space-md left-space-md z-30 hidden max-w-sm flex-col gap-space-xs rounded-lg border border-border bg-background/85 p-space-md shadow-elevated backdrop-blur-lg md:flex">
           <span className="flex items-center justify-between gap-space-md">
             <Eyebrow>{activeNode.kind}</Eyebrow>
-            <span className="text-body-sm text-primary">{activeNode.affinity}</span>
+            <span className="text-body-sm text-primary">
+              {activeNode.affinity}
+            </span>
           </span>
           <h4 className="text-headline-sm">{activeNode.title}</h4>
-          <p className="text-body-sm text-muted-foreground">{activeNode.description}</p>
+          <p className="text-body-sm text-muted-foreground">
+            {activeNode.description}
+          </p>
         </div>
       ) : null}
     </div>
@@ -633,7 +734,11 @@ function Usage() {
           >
             <SeasonCoverage />
           </Block>
-          <Block layout="stacked" eyebrow="Collections · 3" title="Where it lives.">
+          <Block
+            layout="stacked"
+            eyebrow="Collections · 3"
+            title="Where it lives."
+          >
             <Collections />
           </Block>
         </Reveal>
@@ -679,9 +784,18 @@ type Product = {
   partner: boolean;
 };
 
-type Direction = { eyebrow: string; title: string; text: string; products: readonly Product[] };
+type Direction = {
+  eyebrow: string;
+  title: string;
+  text: string;
+  products: readonly Product[];
+};
 
-type StyleFit = { name: string; level: string; tone: "strong" | "weak" | "other" };
+type StyleFit = {
+  name: string;
+  level: string;
+  tone: "strong" | "weak" | "other";
+};
 
 type IdentityCase = {
   verdict: string;
@@ -731,9 +845,30 @@ const cases: Record<CaseKey, IdentityCase> = {
         title: "Same role, built to last.",
         text: "Your Ashby carries more of your wardrobe than any other outer layer, and it is starting to show it. A heavier cloth keeps the same role for another twenty winters. Makers that re-wax and repair for life turn a jacket you replace into one you keep.",
         products: [
-          { brand: "Private White V.C.", name: "Waxed Field Jacket", price: "€ 695", why: "Made in Manchester, lifetime repairs", image: jacket, partner: true },
-          { brand: "Grenfell", name: "Shooter Ventile", price: "€ 820", why: "Ventile cotton, no re-waxing", image: jacket, partner: false },
-          { brand: "Barbour", name: "Bedale Gold Standard", price: "€ 540", why: "Closest cut to yours", image: jacket, partner: false },
+          {
+            brand: "Private White V.C.",
+            name: "Waxed Field Jacket",
+            price: "€ 695",
+            why: "Made in Manchester, lifetime repairs",
+            image: jacket,
+            partner: true,
+          },
+          {
+            brand: "Grenfell",
+            name: "Shooter Ventile",
+            price: "€ 820",
+            why: "Ventile cotton, no re-waxing",
+            image: jacket,
+            partner: false,
+          },
+          {
+            brand: "Barbour",
+            name: "Bedale Gold Standard",
+            price: "€ 540",
+            why: "Closest cut to yours",
+            image: jacket,
+            partner: false,
+          },
         ],
       },
       {
@@ -741,9 +876,30 @@ const cases: Record<CaseKey, IdentityCase> = {
         title: "The same role for less.",
         text: "If what matters is the shape and the olive, not the cloth, a lighter version does the job in the city. You lose the rain protection of real wax and a few years of life. You keep every outfit it anchors today.",
         products: [
-          { brand: "Zara", name: "Waxed-effect Jacket", price: "€ 89", why: "Same olive tone, lighter cloth", image: jacket, partner: true },
-          { brand: "Massimo Dutti", name: "Waxed Cotton Field", price: "€ 199", why: "Corduroy collar, close fit", image: jacket, partner: false },
-          { brand: "Uniqlo U", name: "Utility Jacket", price: "€ 99", why: "Unwaxed, city weight", image: jacket, partner: false },
+          {
+            brand: "Zara",
+            name: "Waxed-effect Jacket",
+            price: "€ 89",
+            why: "Same olive tone, lighter cloth",
+            image: jacket,
+            partner: true,
+          },
+          {
+            brand: "Massimo Dutti",
+            name: "Waxed Cotton Field",
+            price: "€ 199",
+            why: "Corduroy collar, close fit",
+            image: jacket,
+            partner: false,
+          },
+          {
+            brand: "Uniqlo U",
+            name: "Utility Jacket",
+            price: "€ 99",
+            why: "Unwaxed, city weight",
+            image: jacket,
+            partner: false,
+          },
         ],
       },
       {
@@ -751,9 +907,30 @@ const cases: Record<CaseKey, IdentityCase> = {
         title: "Move the role toward the city.",
         text: "Most of the outfits around this jacket are already halfway to the city: the cream knit, the Aldens, the dark denim. A softer outer layer would finish that move. You keep the heritage, lose the field, and open the role to the office and the dinner.",
         products: [
-          { brand: "Valstar", name: "Valstarino Suede", price: "€ 1 150", why: "Softer, works with tailoring", image: knit, partner: true },
-          { brand: "Private White V.C.", name: "Harrington", price: "€ 395", why: "Cleaner line, same British origin", image: wool, partner: false },
-          { brand: "Aurelien", name: "Wool Overshirt", price: "€ 245", why: "Quiet luxury, layers over knits", image: denim, partner: false },
+          {
+            brand: "Valstar",
+            name: "Valstarino Suede",
+            price: "€ 1 150",
+            why: "Softer, works with tailoring",
+            image: knit,
+            partner: true,
+          },
+          {
+            brand: "Private White V.C.",
+            name: "Harrington",
+            price: "€ 395",
+            why: "Cleaner line, same British origin",
+            image: wool,
+            partner: false,
+          },
+          {
+            brand: "Aurelien",
+            name: "Wool Overshirt",
+            price: "€ 245",
+            why: "Quiet luxury, layers over knits",
+            image: denim,
+            partner: false,
+          },
         ],
       },
     ],
@@ -766,7 +943,11 @@ const cases: Record<CaseKey, IdentityCase> = {
     fit: [
       { name: "British heritage", level: "Weak", tone: "weak" },
       { name: "Quiet luxury", level: "Weak", tone: "weak" },
-      { name: "Pop / sport", level: "Strong · not one of your styles", tone: "other" },
+      {
+        name: "Pop / sport",
+        level: "Strong · not one of your styles",
+        tone: "other",
+      },
     ],
     tension:
       "The colour and the shine pull against everything else you own. Only two outfits manage to absorb it.",
@@ -787,9 +968,30 @@ const cases: Record<CaseKey, IdentityCase> = {
         title: "Same warmth, your language.",
         text: "The warmth is the part worth keeping; the shine and the cobalt are what pull against you. Quilted and waxed outerwear in olive and navy does the same job in the language your other pieces already speak.",
         products: [
-          { brand: "Barbour", name: "Liddesdale Quilted", price: "€ 229", why: "Heritage cut, olive and navy", image: jacket, partner: true },
-          { brand: "Private White V.C.", name: "Down Field Jacket", price: "€ 750", why: "Warm without the shine", image: jacket, partner: false },
-          { brand: "Herno", name: "Laminar Down", price: "€ 690", why: "Quiet luxury, matte finish", image: wool, partner: false },
+          {
+            brand: "Barbour",
+            name: "Liddesdale Quilted",
+            price: "€ 229",
+            why: "Heritage cut, olive and navy",
+            image: jacket,
+            partner: true,
+          },
+          {
+            brand: "Private White V.C.",
+            name: "Down Field Jacket",
+            price: "€ 750",
+            why: "Warm without the shine",
+            image: jacket,
+            partner: false,
+          },
+          {
+            brand: "Herno",
+            name: "Laminar Down",
+            price: "€ 690",
+            why: "Quiet luxury, matte finish",
+            image: wool,
+            partner: false,
+          },
         ],
       },
       {
@@ -797,9 +999,30 @@ const cases: Record<CaseKey, IdentityCase> = {
         title: "The same role for less.",
         text: "You wear it for warmth, not for the statement. A matte, calm parka covers the same cold days, sits next to your knits without fighting them, and costs a fraction of a heritage piece.",
         products: [
-          { brand: "Uniqlo", name: "Seamless Down Parka", price: "€ 129", why: "Matte, navy, minimal", image: wool, partner: true },
-          { brand: "Massimo Dutti", name: "Quilted Field Jacket", price: "€ 179", why: "Corduroy collar, olive", image: jacket, partner: false },
-          { brand: "COS", name: "Padded Wool Jacket", price: "€ 190", why: "Wool face, calm colour", image: knit, partner: false },
+          {
+            brand: "Uniqlo",
+            name: "Seamless Down Parka",
+            price: "€ 129",
+            why: "Matte, navy, minimal",
+            image: wool,
+            partner: true,
+          },
+          {
+            brand: "Massimo Dutti",
+            name: "Quilted Field Jacket",
+            price: "€ 179",
+            why: "Corduroy collar, olive",
+            image: jacket,
+            partner: false,
+          },
+          {
+            brand: "COS",
+            name: "Padded Wool Jacket",
+            price: "€ 190",
+            why: "Wool face, calm colour",
+            image: knit,
+            partner: false,
+          },
         ],
       },
       {
@@ -807,9 +1030,30 @@ const cases: Record<CaseKey, IdentityCase> = {
         title: "Blue, but quieter.",
         text: "If the blue is what you love, it does not need a whole jacket. Worn small, under a waxed coat or at the neck, it becomes a signature instead of a contradiction.",
         products: [
-          { brand: "Drake's", name: "Lambswool Crewneck", price: "€ 245", why: "The blue, in a quieter texture", image: knit, partner: true },
-          { brand: "Johnstons", name: "Cashmere Scarf", price: "€ 180", why: "A touch of colour on heritage pieces", image: knit, partner: false },
-          { brand: "Sunspel", name: "Merino Polo", price: "€ 155", why: "Cobalt under a waxed jacket", image: denim, partner: false },
+          {
+            brand: "Drake's",
+            name: "Lambswool Crewneck",
+            price: "€ 245",
+            why: "The blue, in a quieter texture",
+            image: knit,
+            partner: true,
+          },
+          {
+            brand: "Johnstons",
+            name: "Cashmere Scarf",
+            price: "€ 180",
+            why: "A touch of colour on heritage pieces",
+            image: knit,
+            partner: false,
+          },
+          {
+            brand: "Sunspel",
+            name: "Merino Polo",
+            price: "€ 155",
+            why: "Cobalt under a waxed jacket",
+            image: denim,
+            partner: false,
+          },
         ],
       },
     ],
@@ -827,22 +1071,44 @@ function WeightCard({ weight }: { weight: IdentityCase["weight"] }) {
     <div
       className={cn(
         "grid gap-space-xl rounded-lg p-space-xl lg:grid-cols-12 lg:items-end lg:gap-gutter",
-        hard ? "bg-primary text-primary-foreground shadow-elevated" : "bg-primary-fixed text-on-primary-fixed",
+        hard
+          ? "bg-primary text-primary-foreground shadow-elevated"
+          : "bg-primary-fixed text-on-primary-fixed",
       )}
     >
       <div className="flex flex-col gap-space-sm lg:col-span-7">
-        <Eyebrow className={hard ? "text-primary-foreground/70" : "text-on-primary-fixed-variant"}>
+        <Eyebrow
+          className={
+            hard
+              ? "text-primary-foreground/70"
+              : "text-on-primary-fixed-variant"
+          }
+        >
           Its weight
         </Eyebrow>
         <h3 className="text-headline-xl text-inherit">{weight.label}</h3>
-        <p className={cn("max-w-xl text-body-md", hard ? "text-primary-foreground/70" : "text-on-primary-fixed-variant")}>
+        <p
+          className={cn(
+            "max-w-xl text-body-md",
+            hard
+              ? "text-primary-foreground/70"
+              : "text-on-primary-fixed-variant",
+          )}
+        >
           {weight.text}
         </p>
       </div>
       <dl className="grid grid-cols-3 gap-space-md lg:col-span-5">
         {weight.facts.map(([value, label]) => (
           <div key={label} className="flex flex-col-reverse gap-space-xs">
-            <dt className={cn("text-label-sm uppercase", hard ? "text-primary-foreground/70" : "text-on-primary-fixed-variant")}>
+            <dt
+              className={cn(
+                "text-label-sm uppercase",
+                hard
+                  ? "text-primary-foreground/70"
+                  : "text-on-primary-fixed-variant",
+              )}
+            >
               {label}
             </dt>
             <dd className="text-headline-lg text-inherit">{value}</dd>
@@ -862,7 +1128,9 @@ function ProductCard({ product }: { product: Product }) {
           src={product.image}
           alt={`${product.brand} ${product.name}`}
         />
-        {product.partner ? <ImageBadge corner="top-right">Partner</ImageBadge> : null}
+        {product.partner ? (
+          <ImageBadge corner="top-right">Partner</ImageBadge>
+        ) : null}
       </div>
       <span className="flex items-baseline justify-between gap-space-sm">
         <Eyebrow>{product.brand}</Eyebrow>
@@ -885,19 +1153,30 @@ function Identity() {
         title="What it says about you."
         description="How much it is you, how much it weighs, and where to go from here."
         actions={
-          <SegmentedControl label="Sample case" options={caseOptions} value={caseKey} onChange={setCaseKey} />
+          <SegmentedControl
+            label="Sample case"
+            options={caseOptions}
+            value={caseKey}
+            onChange={setCaseKey}
+          />
         }
       />
 
-      <Reveal className="flex flex-col gap-space-md py-space-xl lg:py-20">
+      <Reveal className="flex flex-col gap-space-md py-space-xl lg:pb-20">
         <Eyebrow>Your identity</Eyebrow>
-        <h3 className="text-headline-9xl text-primary-deep">{current.verdict}</h3>
-        <span className="text-body-md text-muted-foreground">{current.score}</span>
+        <h3 className="text-headline-9xl text-primary-deep">
+          {current.verdict}
+        </h3>
+        <span className="text-body-md text-muted-foreground">
+          {current.score}
+        </span>
       </Reveal>
 
       <div className="flex flex-col gap-16 lg:gap-20">
         <Reveal className="grid gap-space-xl lg:grid-cols-12 lg:gap-gutter">
-          <p className="max-w-2xl text-body-lg lg:col-span-7">{current.story}</p>
+          <p className="max-w-2xl text-body-lg lg:col-span-7">
+            {current.story}
+          </p>
           <div className="flex flex-col gap-space-md lg:col-span-5">
             <Eyebrow>Against your styles</Eyebrow>
             <ul className="flex flex-col border-t border-border">
@@ -915,11 +1194,15 @@ function Identity() {
                   >
                     {style.name}
                   </span>
-                  <span className="text-body-sm text-muted-foreground">{style.level}</span>
+                  <span className="text-body-sm text-muted-foreground">
+                    {style.level}
+                  </span>
                 </li>
               ))}
             </ul>
-            <p className="text-body-md text-muted-foreground">{current.tension}</p>
+            <p className="text-body-md text-muted-foreground">
+              {current.tension}
+            </p>
           </div>
         </Reveal>
 
@@ -933,15 +1216,24 @@ function Identity() {
               <Eyebrow>Where to go from here</Eyebrow>
               <h3 className="text-headline-md">{current.intro}</h3>
             </div>
-            <span className="text-body-sm text-muted-foreground">Partner pieces are marked</span>
+            <span className="text-body-sm text-muted-foreground">
+              Partner pieces are marked
+            </span>
           </div>
           <div className="flex flex-col gap-16 lg:gap-20">
             {current.directions.map((direction) => (
               <Reveal key={`${caseKey}-${direction.eyebrow}`}>
-                <Block eyebrow={direction.eyebrow} title={direction.title} text={direction.text}>
+                <Block
+                  eyebrow={direction.eyebrow}
+                  title={direction.title}
+                  text={direction.text}
+                >
                   <div className="grid grid-cols-2 gap-gutter md:grid-cols-3">
                     {direction.products.map((product) => (
-                      <ProductCard key={`${product.brand}-${product.name}`} product={product} />
+                      <ProductCard
+                        key={`${product.brand}-${product.name}`}
+                        product={product}
+                      />
                     ))}
                   </div>
                 </Block>
@@ -962,7 +1254,10 @@ function TechnicalAnalysis() {
       <details className="group border-y border-border">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-space-md py-space-lg">
           <span className="text-headline-md">Full technical analysis</span>
-          <ChevronDown aria-hidden className="size-5 text-muted-foreground transition group-open:rotate-180" />
+          <ChevronDown
+            aria-hidden
+            className="size-5 text-muted-foreground transition group-open:rotate-180"
+          />
         </summary>
         <div className="grid gap-gutter pb-space-lg md:grid-cols-2 lg:grid-cols-4">
           {[
