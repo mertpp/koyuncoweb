@@ -792,6 +792,25 @@
  * Colour is not included: headings get `ink` from the base layer, the rest inherit.
  */
 /* Display size: landing only, at most 2-3 per page. Inside the app the maximum is headline-xl. */
+/* Off-scale on purpose: one cover moment per page at most (the garment identity verdict). */
+@utility text-headline-9xl {
+  font-family: var(--font-newsreader);
+  font-size: 160px;
+  line-height: 156px;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+
+  @media (width < 80rem) {
+    font-size: 128px;
+    line-height: 128px;
+  }
+
+  @media (width < 48rem) {
+    font-size: 72px;
+    line-height: 76px;
+  }
+}
+
 @utility text-headline-2xl {
   font-family: var(--font-newsreader);
   font-size: 60px;

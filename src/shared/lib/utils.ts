@@ -27,6 +27,7 @@ const twMerge = extendTailwindMerge({
       "font-size": [
         {
           text: [
+            "headline-9xl",
             "headline-2xl",
             "headline-xl",
             "headline-lg",

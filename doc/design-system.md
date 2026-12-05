@@ -31,6 +31,7 @@ unmigrated; it becomes an error afterwards.
 | Full-width band with the standard vertical spacing | `Section` (`tone="muted"` for the alternate band) |
 | Small uppercase label above a title | `Eyebrow` |
 | Eyebrow + title + italic description + actions | `SectionHeader` (`as="h1"` for the page title; `size="display"` and `align="center"` on the landing only) |
+| A block inside a section: eyebrow + `headline-md` + editorial text, content beside it | `Block` (`layout="side"`: text in a 3/12 column on desktop, for two or three sentences of reasoning; `layout="stacked"`: text on top, for one line or a wide visual; `action` for a link under the text) |
 
 ### Content (`koyun/card.tsx`, `koyun/button.tsx`, `koyun/steps.tsx`)
 
@@ -66,6 +67,7 @@ unmigrated; it becomes an error afterwards.
 
 | Class | Font | Use |
 | --- | --- | --- |
+| `text-headline-9xl` | Newsreader 300, 160/156 (below 80rem 128/128, mobile 72/76) | Off-scale: one cover moment per page at most (the identity verdict) |
 | `text-headline-2xl` | Newsreader 60/68 (mobile 48/56) | Landing display headlines only, max 2–3 per page |
 | `text-headline-xl` | Newsreader 48/56 (mobile 32/40) | Section and page titles |
 | `text-headline-lg` | Newsreader 36/44 (mobile 26/34) | Card titles in feature blocks, quotes |
@@ -76,8 +78,11 @@ unmigrated; it becomes an error afterwards.
 | `text-body-sm` | Geist 12/18 | Small print |
 | `text-label-md` | Geist 13/18, 500 | Buttons, navigation |
 | `text-label-sm` | Geist 11/16, 500 | Eyebrows, spec labels (with `uppercase`) |
-| `text-tech-md` | JetBrains Mono 12/16, uppercase | Values in spec grids |
-| `text-tech-sm` | JetBrains Mono 10/14, uppercase | Meta lines, badges, footnotes |
+| `text-tech-md` | JetBrains Mono 12/16, uppercase | Values in `SpecGrid` |
+| `text-tech-sm` | JetBrains Mono 10/14, uppercase | Tags and image badges only. Prices, months and meta lines use `text-body-sm` / `text-body-md` (Geist) |
+
+A new text token also goes into `src/shared/lib/utils.ts` (tailwind-merge), or `cn()` takes it
+for a colour and drops it.
 
 Headings (`h1`–`h4`) get the serif font and the `ink` colour automatically.
 

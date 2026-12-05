@@ -179,6 +179,37 @@ Escala **estándar de Tailwind** (no se redefine en `globals.css`):
 landing, como mucho 2–3 por página** (cabecera principal, "The Sanctuary…", llamada final).
 Dentro de la app el máximo es `headline-xl`.
 
+### Detail page language (agreed 2026-12-05, from the garment lab)
+
+Reference: `/design/garment`. These rules apply to every detail page (garment, collection,
+outfit) unless a later decision says otherwise.
+
+- **Story order.** What the thing is (product sheet: photo sticky on the left 5/12, sheet on
+  the right) → how it fits the wardrobe (Usage) → what it says about you (Identity, ending in
+  directions). The full technical analysis closes the page, folded.
+- **Two heading levels.** Chapter = `SectionHeader` (eyebrow + `headline-xl` + italic
+  description). Block = `Block` (eyebrow + `headline-md` + plain muted text). Nothing in between.
+- **One cover moment per page, at most.** `text-headline-9xl` (Newsreader 300, 160/128/72px)
+  is off-scale on purpose: today only the identity verdict ("Very you.") uses it.
+- **Editorial side column.** A `Block` puts its text in a 3/12 side column only when the text
+  is real reasoning (two or three sentences on *why*, naming the user's own pieces). A single
+  line goes on top (`layout="stacked"`). Two short blocks may share a row on desktop.
+- **Separate with space, not lines.** Blocks are separated by space (`gap-16`, `lg:gap-20`),
+  as on the landing. Hairlines stay only inside lists (spec rows, glance rows, collections,
+  style fit) and around the folded technical analysis.
+- **One green accent per page.** A single `bg-primary` card (the garment's weight: "Hard to
+  replace."); its light variant `bg-primary-fixed` means the opposite ("Easy to replace.").
+- **Fonts.** Newsreader only in headings. Body text, item names, prices and small meta in
+  Geist (`text-body-*`). JetBrains Mono (`text-tech-*`) only in tags and image badges.
+- **One white card at the top.** "At a glance" (`Card elevated`) is an index of the chapters:
+  short facts with an arrow, never the chapter sentences repeated.
+- **Partner products are always labelled** ("Partner" `ImageBadge`, top-right), and the
+  section says "Partner pieces are marked".
+- **Quiet motion.** Blocks fade and lift once as they enter the screen; the season strip grows
+  month by month; the network map draws rings, then lines, then pieces. Never on reduced
+  motion. Today this is the lab's local `Reveal`; it becomes a shared piece when a second
+  page needs it.
+
 ### Cómo se aplica
 
 Las páginas no fijan tamaños, márgenes ni colores: componen piezas de
@@ -190,7 +221,7 @@ todas las piezas: ruta `/design`.
 color, radios, espaciado) no se reorganizan ni se rediseñan; solo se **añaden** entradas
 cuando nace un token o una pieza nueva. Piezas de maquetación (`src/shared/components/koyun/layout.tsx`):
 `Page`, `Container`, `Section` (`tone`: `default` | `muted`), `SectionHeader` (`size`:
-`default` | `display`, `align`, `as`), `Eyebrow`.
+`default` | `display`, `align`, `as`), `Block` (`layout`: `side` | `stacked`), `Eyebrow`.
 Piezas de contenido (`button.tsx`, `card.tsx`): `Button` / `buttonStyles()` (`primary` |
 `secondary` | `link`), `Card` (`tone`: `default` | `page` | `muted`; `elevated`), `ImageBadge`,
 `SpecRow`, `SpecGrid` (2–4 datos), `GarmentCard` (foto 3:4). Guía de uso: `doc/design-system.md` (paso 0.5b).

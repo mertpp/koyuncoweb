@@ -6,7 +6,7 @@ import { Button as KoyunButton, buttonStyles } from "@/shared/components/koyun/b
 import { Card, GarmentCard, ImageBadge, SpecGrid, SpecRow } from "@/shared/components/koyun/card";
 import { ErrorState } from "@/shared/components/koyun/error-state";
 import { Field, Input, Select, Textarea } from "@/shared/components/koyun/field";
-import { Eyebrow, Section, SectionHeader } from "@/shared/components/koyun/layout";
+import { Block, Eyebrow, Section, SectionHeader } from "@/shared/components/koyun/layout";
 import { StepHeader } from "@/shared/components/koyun/steps";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
@@ -23,7 +23,8 @@ const sampleImage =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuAkFUB7jLqep_5UvGKaseakgBLCcyFrlm4q13Efm6Y_gplde7t4jPD0clms_g8iXMJxKe1-sjsWL0W8vsNk4pqfVTrC7UldPzoK61u-lvTKDhRkK9wXRCHWTkFXiaTjOZ52_WUVN8uf59fSBVBa0xz1w-9cpwSl6G7KSVk3lO7IKwP_tQz8p9m0VkzEYly2756M6O5jsl1SAQAvyFxrzgxmvkc9mfqVOwClKeHQ0e4";
 
 const typeScale = [
-  { name: "text-headline-2xl (solo landing)", className: "text-headline-2xl", sample: "The Sanctuary" },
+  { name: "text-headline-9xl (one cover moment per page)", className: "text-headline-9xl", sample: "Very you." },
+  { name: "text-headline-2xl (landing only)", className: "text-headline-2xl", sample: "The Sanctuary" },
   { name: "text-headline-xl", className: "text-headline-xl", sample: "The Autumn Archive" },
   { name: "text-headline-lg", className: "text-headline-lg", sample: "Ashby Wax Jacket" },
   { name: "text-headline-md", className: "text-headline-md", sample: "Section title" },
@@ -171,7 +172,7 @@ export default function DesignPage() {
       <CatalogSection title="Piezas de maquetación">
         <p className="max-w-2xl text-body-md text-muted-foreground">
           src/shared/components/koyun/layout.tsx. Las páginas se montan con estas piezas: Page,
-          Container, Section, SectionHeader y Eyebrow. Ninguna página escribe márgenes ni tamaños.
+          Container, Section, SectionHeader, Block y Eyebrow. Ninguna página escribe márgenes ni tamaños.
         </p>
 
         <div className="flex flex-col gap-space-sm">
@@ -199,6 +200,19 @@ export default function DesignPage() {
             size="display"
             align="center"
           />
+        </div>
+
+        <div className="flex flex-col gap-space-sm">
+          <span className="text-tech-sm text-muted-foreground">
+            Block · editorial side column (layout=&quot;stacked&quot; puts the text on top)
+          </span>
+          <Block
+            eyebrow="Smart casual"
+            title="Move the role toward the city."
+            text="Most of the outfits around this jacket are already halfway to the city. A softer outer layer would finish that move."
+          >
+            <div className="h-40 rounded-lg border border-border bg-surface-container-low" />
+          </Block>
         </div>
 
         <div className="flex flex-col gap-space-sm">

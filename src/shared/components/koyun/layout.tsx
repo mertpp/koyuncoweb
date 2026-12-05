@@ -52,6 +52,43 @@ export function Eyebrow({ className, ...props }: ComponentProps<"span">) {
   );
 }
 
+/**
+ * A block inside a section: eyebrow, title and a short editorial text (the reasoning behind
+ * the content) in a side column, the content on the right. On mobile the text sits on top.
+ * `layout="stacked"` keeps the text on top on every screen (for wide visuals such as a map).
+ * The text column is meant for two or three sentences; a single line still works.
+ */
+export function Block({
+  eyebrow,
+  title,
+  text,
+  action,
+  layout = "side",
+  className,
+  children,
+}: {
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  text?: ReactNode;
+  action?: ReactNode;
+  layout?: "side" | "stacked";
+  className?: string;
+  children: ReactNode;
+}) {
+  const side = layout === "side";
+  return (
+    <div className={cn("grid gap-space-lg", side && "lg:grid-cols-12 lg:gap-gutter", className)}>
+      <div className={cn("flex max-w-2xl flex-col gap-space-sm", side && "lg:col-span-3")}>
+        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+        <h3 className="text-headline-md">{title}</h3>
+        {text ? <p className="text-body-md text-muted-foreground">{text}</p> : null}
+        {action ? <div className="pt-space-xs">{action}</div> : null}
+      </div>
+      <div className={cn("min-w-0", side && "lg:col-span-9")}>{children}</div>
+    </div>
+  );
+}
+
 const titleSizes = {
   default: "text-headline-xl",
   // Landing only, at most 2-3 per page (doc/DESIGN.md).
