@@ -53,7 +53,7 @@ unmigrated; it becomes an error afterwards.
 | Search box with icon | `SearchField` (`koyun/filters.tsx`) |
 | Pickable colour circles, several at once | `ColorSwatches` (`koyun/filters.tsx`) |
 | "Refine" toggle with active-filter count | `RefineButton` (`koyun/filters.tsx`) |
-| Trying variants of a screen with sample data | A design lab under `/design/…`. Sample data lives only there. `/design/wardrobe` is the **target design of the wardrobe**: keep it, improve it, never delete it. The same holds for `/design/garment`, `/design/collections` (list), `/design/collection` (one collection) and `/design/outfit-builder` |
+| Trying variants of a screen with sample data | A design lab under `/design/…`. Sample data lives only there. `/design/wardrobe` is the **target design of the wardrobe**: keep it, improve it, never delete it. The same holds for `/design/garment`, `/design/collections` (list), `/design/collection` (one collection), `/design/outfit-builder` and `/design/garment-new` (add a garment) |
 | The wardrobe grid with its remembered size switch | `WardrobeGallery` (feature, `src/features/garment/components/`) |
 | Step indicator of a short guided flow | `StepHeader` (`koyun/steps.tsx`) |
 | A screen that could not load | `ErrorState` (`koyun/error-state.tsx`); the error boundaries use `UnreachableState` (`koyun/unreachable.tsx`: retry + go home) |
@@ -63,6 +63,7 @@ unmigrated; it becomes an error afterwards.
 | A panel over the page | `Drawer` (`koyun/drawer.tsx`): `side="right"` for a working panel on desktop ("Add pieces"), `side="bottom"` for a short mobile panel that keeps the page visible (outfit builder). Controlled (`open`, `onOpenChange`) or with its own `trigger` |
 | Quiet entrance on scroll | `Reveal` (`koyun/reveal.tsx`); `useInView` when a component needs the flag itself |
 | Form field: label, control, hint or error | `Field` + `Input` / `Textarea` / `Select` (`koyun/field.tsx`) |
+| An editable sheet (garment details): rows like `SpecRow`, label left, hairline, no input boxes | `Field layout="row"` with `bare` controls, several stacked directly in a flex column. `bare` is only valid inside a row Field: the row draws the hairline and turns it primary while editing |
 | Sign-in with Microsoft Entra | `SignInButton` (`src/features/session/sign-in-button.tsx`) |
 
 ## Tokens

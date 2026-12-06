@@ -210,6 +210,25 @@ outfit) unless a later decision says otherwise.
   motion. Today this is the lab's local `Reveal`; it becomes a shared piece when a second
   page needs it.
 
+### Guided flow language (agreed 2026-12-06, from the garment-new lab)
+
+Reference: `/design/garment-new`; real screen: `GarmentSetup`. Applies to short guided flows
+that create something (add a garment today).
+
+- **One page with chapters, no card.** The flow is not boxed in a centred card: structure lives
+  outside cards. Chapter one is the input (photos); chapter two is the result (the sheet),
+  shown dimmed until it can be filled. The user sees the whole flow at once.
+- **`StepHeader` stays** on top for the step ("Step 2 of 3 · Analysis" and its bars). No
+  numbered eyebrows.
+- **The sheet is rows, not a form.** Details are `Field layout="row"` with `bare` controls:
+  label on the left, a hairline per row, the value in `body-lg`, like the sheet on the garment
+  page. The same sheet is used to create and to edit.
+- **The analysis is quiet.** While it is pending the rows pulse; nothing pretends to read
+  field by field, because the backend returns the whole garment at once.
+- **User photos stay framed.** 3:4 frames with the 8px radius, never full bleed: phone photos
+  do not survive full screen.
+- **No sticky action bar.** The actions close the page.
+
 ### Cómo se aplica
 
 Las páginas no fijan tamaños, márgenes ni colores: componen piezas de

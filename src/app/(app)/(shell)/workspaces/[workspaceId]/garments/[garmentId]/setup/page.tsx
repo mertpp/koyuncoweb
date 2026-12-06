@@ -4,7 +4,7 @@ import { GarmentSetup } from "@/features/garment/components/garment-setup";
 import { garmentServerApi } from "@/features/garment/server";
 import { taxonomyServerApi } from "@/features/taxonomy/server";
 import { ApiError } from "@/shared/api/core";
-import { Container } from "@/shared/components/koyun/layout";
+import { Container, Section } from "@/shared/components/koyun/layout";
 
 export const instant = false;
 
@@ -36,14 +36,16 @@ export default async function GarmentSetupPage({
   }
 
   return (
-    <Container className="flex justify-center py-12">
-      <GarmentSetup
-        workspaceId={workspaceId}
-        garment={garment}
-        photos={photos}
-        analysis={analysis}
-        types={types}
-      />
-    </Container>
+    <Section>
+      <Container>
+        <GarmentSetup
+          workspaceId={workspaceId}
+          garment={garment}
+          photos={photos}
+          analysis={analysis}
+          types={types}
+        />
+      </Container>
+    </Section>
   );
 }

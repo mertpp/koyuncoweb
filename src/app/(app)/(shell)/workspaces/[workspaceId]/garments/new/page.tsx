@@ -1,6 +1,6 @@
 import { GarmentSetup } from "@/features/garment/components/garment-setup";
 import { taxonomyServerApi } from "@/features/taxonomy/server";
-import { Container } from "@/shared/components/koyun/layout";
+import { Container, Section } from "@/shared/components/koyun/layout";
 
 export const instant = false;
 
@@ -16,8 +16,10 @@ export default async function NewGarmentPage({
   ]);
 
   return (
-    <Container className="flex justify-center py-12">
-      <GarmentSetup workspaceId={workspaceId} garment={null} photos={[]} analysis={null} types={types} />
-    </Container>
+    <Section>
+      <Container>
+        <GarmentSetup workspaceId={workspaceId} garment={null} photos={[]} analysis={null} types={types} />
+      </Container>
+    </Section>
   );
 }

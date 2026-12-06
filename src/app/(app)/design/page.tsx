@@ -438,6 +438,27 @@ export default function DesignPage() {
           </p>
         </Card>
       </CatalogSection>
+
+      <CatalogSection title="Sheet rows (Field layout=&quot;row&quot;)">
+        <div className="flex max-w-3xl flex-col">
+          <Field layout="row" label="Name" htmlFor="design-row-name">
+            <Input bare id="design-row-name" defaultValue="Waxed Field Jacket" />
+          </Field>
+          <Field layout="row" label="Category" htmlFor="design-row-type">
+            <Select bare id="design-row-type" defaultValue="jackets">
+              <option value="">Select a category</option>
+              <option value="jackets">Jackets</option>
+              <option value="coats">Coats</option>
+            </Select>
+          </Field>
+          <Field layout="row" label="Size" htmlFor="design-row-size" error="Field layout=row · error state">
+            <Input bare id="design-row-size" aria-invalid defaultValue="" />
+          </Field>
+          <Field layout="row" label="Notes" htmlFor="design-row-notes" hint="Field layout=row + bare controls">
+            <Textarea bare id="design-row-notes" placeholder="Anything Koyun should know" />
+          </Field>
+        </div>
+      </CatalogSection>
     </main>
   );
 }

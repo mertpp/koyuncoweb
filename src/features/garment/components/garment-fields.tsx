@@ -5,8 +5,10 @@ import { taxonomyLabel, type GarmentType } from "@/features/taxonomy/api";
 import type { ApiErrorInfo } from "@/shared/api/errors";
 import { Field, Input, Select, Textarea } from "@/shared/components/koyun/field";
 
-// The garment details form: used by the review step of GarmentSetup (J2) and by the edit
+// The garment details sheet: used by the review step of GarmentSetup (J2) and by the edit
 // page (D15). It only holds what the user typed; the backend validates it (422 per field).
+// Rows of Field layout="row" with bare controls, like the sheet on the garment page.
+// `reading` shows a quiet placeholder in every row while the analysis is pending.
 
 const conditionOptions: ReadonlyArray<{ value: GarmentCondition; label: string }> = [
   { value: "new_with_tags", label: "New with tags" },
@@ -63,11 +65,13 @@ export function GarmentFields({
   onChange,
   error,
   types,
+  reading = false,
 }: {
   form: GarmentForm;
   onChange: (field: keyof GarmentForm, value: string) => void;
   error: ApiErrorInfo | null;
   types: GarmentType[];
+  reading?: boolean;
 }) {
   const fieldError = (field: string) => error?.fieldErrors[field];
   // Inactive types are hidden, except the one the garment already has.
@@ -77,18 +81,37 @@ export function GarmentFields({
       ? [...activeTypes, ...types.filter((type) => type.code === form.typeId)]
       : activeTypes;
 
+  if (reading) {
+    const labels = ["Name", "Category", "Brand", "Size", "Condition", "Notes"];
+    return (
+      <div className="flex flex-col" aria-busy="true">
+        {labels.map((label) => (
+          <div
+            key={label}
+            className="grid grid-cols-1 gap-space-xs border-b border-border py-space-md first:border-t md:grid-cols-4 md:items-center md:gap-space-md"
+          >
+            <span className="text-label-sm uppercase text-muted-foreground">{label}</span>
+            <span className="h-4 w-1/2 animate-pulse rounded-sm bg-surface-container motion-reduce:animate-none md:col-span-3" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="grid gap-space-md md:grid-cols-2">
-      <Field label="Name" htmlFor="title" error={fieldError("title")} className="md:col-span-2">
+    <div className="flex flex-col">
+      <Field layout="row" label="Name" htmlFor="title" error={fieldError("title")}>
         <Input
+          bare
           id="title"
           value={form.title}
           onChange={(event) => onChange("title", event.target.value)}
           aria-invalid={fieldError("title") ? true : undefined}
         />
       </Field>
-      <Field label="Category" htmlFor="type" error={fieldError("garment_type_id")}>
+      <Field layout="row" label="Category" htmlFor="type" error={fieldError("garment_type_id")}>
         <Select
+          bare
           id="type"
           value={form.typeId}
           onChange={(event) => onChange("typeId", event.target.value)}
@@ -102,14 +125,15 @@ export function GarmentFields({
           ))}
         </Select>
       </Field>
-      <Field label="Brand" htmlFor="brand" error={fieldError("brand_raw")}>
-        <Input id="brand" value={form.brand} onChange={(event) => onChange("brand", event.target.value)} />
+      <Field layout="row" label="Brand" htmlFor="brand" error={fieldError("brand_raw")}>
+        <Input bare id="brand" value={form.brand} onChange={(event) => onChange("brand", event.target.value)} />
       </Field>
-      <Field label="Size" htmlFor="size" error={fieldError("size")}>
-        <Input id="size" value={form.size} onChange={(event) => onChange("size", event.target.value)} />
+      <Field layout="row" label="Size" htmlFor="size" error={fieldError("size")}>
+        <Input bare id="size" value={form.size} onChange={(event) => onChange("size", event.target.value)} />
       </Field>
-      <Field label="Condition" htmlFor="condition" error={fieldError("condition")}>
+      <Field layout="row" label="Condition" htmlFor="condition" error={fieldError("condition")}>
         <Select
+          bare
           id="condition"
           value={form.condition}
           onChange={(event) => onChange("condition", event.target.value)}
@@ -122,8 +146,14 @@ export function GarmentFields({
           ))}
         </Select>
       </Field>
-      <Field label="Notes" htmlFor="notes" error={fieldError("notes")} className="md:col-span-2">
-        <Textarea id="notes" value={form.notes} onChange={(event) => onChange("notes", event.target.value)} />
+      <Field layout="row" label="Notes" htmlFor="notes" error={fieldError("notes")}>
+        <Textarea
+          bare
+          id="notes"
+          placeholder="Anything Koyun should know"
+          value={form.notes}
+          onChange={(event) => onChange("notes", event.target.value)}
+        />
       </Field>
     </div>
   );
